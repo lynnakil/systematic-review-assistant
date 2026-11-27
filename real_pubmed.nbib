@@ -1,0 +1,1139 @@
+
+PMID- 43066931
+OWN - NLM
+STAT- MEDLINE
+DCOM- 20261121
+LR  - 20261122
+IS  - 2291-9694 (Electronic)
+IS  - 2291-9694 (Linking)
+VI  - 14
+DP  - 2026 Nov 20
+TI  - Development and Application of Deep Learning Models for Case Finding From 
+      Pathology Reports in a Hospital-Based Cancer Registry: Algorithm Development and 
+      Validation.
+PG  - e92814
+LID - 10.2196/92814 [doi]
+LID - e92814
+AB  - BACKGROUND: Few studies have investigated automated case finding in 
+      hospital-based cancer registries despite their crucial role in supporting 
+      population-based surveillance. In these settings, data completeness is often 
+      compromised by referral patterns, yet the influence of weakly supervised learning 
+      strategies on model performance remains underexplored. OBJECTIVE: This study 
+      aimed to evaluate the effects of different supervision approaches (inaccurate, 
+      inexact, and report-level labeling) on deep learning model performance for cancer 
+      case finding in a hospital-based registry setting and assess model 
+      generalizability across patient-level and report-level classification tasks. 
+      METHODS: Hospital-based cancer registry and pathology report data from 
+      Songklanagarind Hospital (2005-2023) were used for model development and 
+      evaluation. Three labeling approaches were implemented: inaccurate (all reports 
+      from patients with cancer labeled positive), inexact (concatenated reports from 
+      patients with cancer labeled positive), and report-level (only 
+      registrar-annotated tumor-related reports labeled positive). Model performance 
+      was evaluated on max-pooled, concatenated, and individual report classification 
+      tasks using a simple word embedding model, multilayer perceptron, recurrent 
+      neural network, convolutional neural network (CNN), and hierarchical 
+      self-attention network architectures. RESULTS: Models trained using weakly 
+      supervised labeling achieved the highest performance across patient-level 
+      evaluation tasks, and CNN models consistently showed superior performance. While 
+      report-level labeling yielded superior accuracy for individual reports, it 
+      suffered substantial degradation in patient-level evaluations. This suggests that 
+      models trained on curated data overfitted to primary tumor patterns, failing to 
+      recognize secondary evidence (eg, metastatic or surveillance findings). 
+      Conversely, weakly supervised approaches enabled the detection of patients with 
+      cancer via diverse report types. Error analysis revealed that false negatives 
+      were primarily driven by insufficient institutional data-specifically, referred 
+      patients lacking primary diagnostic reports-rather than algorithmic failure. 
+      CONCLUSIONS: In this single tertiary referral hospital setting, weakly supervised 
+      labeling outperformed report-level human annotation for patient-level case 
+      finding, whereas report-level labeling performed best for individual report 
+      classification. The CNN architecture achieved the highest or near-highest area 
+      under the receiver operating characteristic curve in most configurations.
+CI  - (c) Chanavee Toh, Chanon Kongkamol, Sarayut Lucien Geater, Thammasin Ingviya. 
+      Originally published in JMIR Medical Informatics (https://medinform.jmir.org).
+FAU - Toh, Chanavee
+AU  - Toh C
+AUID- ORCID: 0009-0000-5404-1260
+AD  - Department of Clinical Research and Medical Data Sciences, Faculty of Medicine, 
+      Prince of Songkla University, 15 Kanchanavanich Road, Medical Research and 
+      Technology Transfer Building, Hat Yai District, Songkhla, 90110, Thailand, 66 
+      918477271.
+FAU - Kongkamol, Chanon
+AU  - Kongkamol C
+AUID- ORCID: 0000-0003-3364-0664
+AD  - Department of Family Medicine and Preventive Medicine, Faculty of Medicine, 
+      Prince of Songkla University, Songkhla, Thailand.
+FAU - Geater, Sarayut Lucien
+AU  - Geater SL
+AUID- ORCID: 0000-0002-3494-8268
+AD  - Department of Internal Medicine, Faculty of Medicine, Prince of Songkla 
+      University, Songkhla, Thailand.
+FAU - Ingviya, Thammasin
+AU  - Ingviya T
+AUID- ORCID: 0000-0002-8894-3817
+AD  - Department of Clinical Research and Medical Data Sciences, Faculty of Medicine, 
+      Prince of Songkla University, 15 Kanchanavanich Road, Medical Research and 
+      Technology Transfer Building, Hat Yai District, Songkhla, 90110, Thailand, 66 
+      918477271.
+LA  - eng
+PT  - Journal Article
+DEP - 20261120
+PL  - Canada
+TA  - JMIR Med Inform
+JT  - JMIR medical informatics
+JID - 101645109
+SB  - IM
+MH  - Humans
+MH  - *Registries/statistics & numerical data
+MH  - *Deep Learning
+MH  - *Neoplasms/diagnosis/epidemiology/pathology
+MH  - *Algorithms
+MH  - Convolutional Neural Networks
+MH  - Hospitals/statistics & numerical data
+MH  - Classification Algorithms
+PMC - PMC13787171
+OTO - NOTNLM
+OT  - cancer case finding
+OT  - deep learning
+OT  - hospital-based cancer registry
+OT  - natural language processing
+OT  - pathology reports
+OT  - weakly supervised learning
+COIS- Conflicts of Interest: None declared.
+EDAT- 2026/11/22 01:18
+MHDA- 2026/11/22 01:19
+PMCR- 2026/11/20
+CRDT- 2026/11/21 11:23
+PHST- 2026/02/06 00:00 [received]
+PHST- 2026/10/15 00:00 [revised]
+PHST- 2026/10/20 00:00 [accepted]
+PHST- 2026/11/22 01:19 [medline]
+PHST- 2026/11/22 01:18 [pubmed]
+PHST- 2026/11/21 11:23 [entrez]
+PHST- 2026/11/20 00:00 [pmc-release]
+AID - v14i1e92814 [pii]
+AID - 92814 [pii]
+AID - 10.2196/92814 [doi]
+PST - epublish
+SO  - JMIR Med Inform. 2026 Nov 20;14:e92814. doi: 10.2196/92814.
+
+PMID- 43065552
+OWN - NLM
+STAT- PubMed-not-MEDLINE
+DCOM- 20261121
+LR  - 20261121
+IS  - 2234-943X (Print)
+IS  - 2234-943X (Electronic)
+IS  - 2234-943X (Linking)
+VI  - 16
+DP  - 2026
+TI  - An integrated serum peptidomics and multi-algorithm machine learning approach for 
+      early diagnosis of lung cancer.
+PG  - 1799622
+LID - 10.3389/fonc.2026.1799622 [doi]
+LID - 1799622
+AB  - BACKGROUND: Lung cancer is one of the leading causes of cancer-related mortality 
+      worldwide. Due to the lack of specific symptoms at early stages, most patients 
+      are diagnosed at advanced stages, underscoring the need for reliable non-invasive 
+      early detection strategies beyond invasive biopsy and non-specific imaging. 
+      METHODS: We integrated serum proteomics with multi-algorithm machine learning to 
+      establish an artificial intelligence-based workflow for early lung cancer 
+      diagnosis. Serum samples from 774 participants were analyzed using 
+      matrix-assisted laser desorption/ionization time-of-flight mass spectrometry 
+      (MALDI-TOF MS) to generate peptidomic profiles. After data preprocessing and 
+      normalization, eight machine learning algorithms were applied for model 
+      construction, and model performance was systematically evaluated using the 
+      receiver operating characteristic (ROC) curve. RESULTS: Most machine learning 
+      models showed strong diagnostic performance in independent test sets. By 
+      combining feature importance, Shapley additive explanations (SHAP), and local 
+      interpretable model-agnostic explanations (LIME), nine lung cancer-associated 
+      peptide peaks were identified. Multidimensional models based on these peptide 
+      signatures achieved AUC values approaching 1, significantly outperforming single 
+      markers derived from the PRIDE database. Candidate proteins were further 
+      validated through integrative transcriptomic and proteomic analyses, supporting 
+      their biological relevance. CONCLUSIONS: Our findings indicate that serum 
+      proteomics combined with multi-algorithm machine learning enables accurate and 
+      non-invasive early detection of lung cancer, providing a promising framework for 
+      clinical translation.
+CI  - Copyright (c) 2026 Cao, Ding, Guo, Zhao, Wang, Liu, Zhao, Han, Li, Zhang, Ding and 
+      Zhu.
+FAU - Cao, Li
+AU  - Cao L
+AD  - Department of Cell Biology and Genetics, School of Basic Medical Sciences, Xi'an 
+      Jiaotong University, Xi'an, China.
+AD  - Biomedical Experimental Center, Xi'an Jiaotong University, Xi'an, China.
+FAU - Ding, Jie
+AU  - Ding J
+AD  - Biomedical Experimental Center, Xi'an Jiaotong University, Xi'an, China.
+FAU - Guo, Aihong
+AU  - Guo A
+AD  - Department of Cell Biology and Genetics, School of Basic Medical Sciences, Xi'an 
+      Jiaotong University, Xi'an, China.
+AD  - Biomedical Experimental Center, Xi'an Jiaotong University, Xi'an, China.
+AD  - Department of Clinical Research, Xianyang Hospital of Yan'an University, 
+      Xianyang, China.
+FAU - Zhao, Lihong
+AU  - Zhao L
+AD  - Clinical Medical College, Shaanxi University of Chinese Medicine, 
+      Xianyang, China.
+FAU - Wang, Bingju
+AU  - Wang B
+AD  - Department of Cell Biology and Genetics, School of Basic Medical Sciences, Xi'an 
+      Jiaotong University, Xi'an, China.
+AD  - Biomedical Experimental Center, Xi'an Jiaotong University, Xi'an, China.
+AD  - Department of Clinical Research, Xianyang Hospital of Yan'an University, 
+      Xianyang, China.
+FAU - Liu, Zefeng
+AU  - Liu Z
+AD  - Biomedical Experimental Center, Xi'an Jiaotong University, Xi'an, China.
+FAU - Zhao, Jiajing
+AU  - Zhao J
+AD  - Biomedical Experimental Center, Xi'an Jiaotong University, Xi'an, China.
+FAU - Han, Lin
+AU  - Han L
+AD  - Biomedical Experimental Center, Xi'an Jiaotong University, Xi'an, China.
+FAU - Li, Wen
+AU  - Li W
+AD  - Biomedical Experimental Center, Xi'an Jiaotong University, Xi'an, China.
+FAU - Zhang, Wei
+AU  - Zhang W
+AD  - Biomedical Experimental Center, Xi'an Jiaotong University, Xi'an, China.
+FAU - Ding, Jiangbo
+AU  - Ding J
+AD  - Department of Cell Biology and Genetics, School of Basic Medical Sciences, Xi'an 
+      Jiaotong University, Xi'an, China.
+AD  - Biomedical Experimental Center, Xi'an Jiaotong University, Xi'an, China.
+AD  - Department of Clinical Research, Xianyang Hospital of Yan'an University, 
+      Xianyang, China.
+FAU - Zhu, Huange
+AU  - Zhu H
+AD  - Department of Clinical Laboratory, The Second Affiliated Hospital of Xi'an 
+      Jiaotong University, Xi'an, China.
+LA  - eng
+PT  - Journal Article
+DEP - 20261106
+PL  - Switzerland
+TA  - Front Oncol
+JT  - Frontiers in oncology
+JID - 101568867
+PMC - PMC13785083
+OTO - NOTNLM
+OT  - MALDI-TOF mass spectrometry
+OT  - biomarker discovery
+OT  - early diagnosis
+OT  - lung cancer
+OT  - machine learning
+OT  - serum proteomic profiling
+COIS- The author(s) declared that this work was conducted in the absence of any 
+      commercial or financial relationships that could be construed as a potential 
+      conflict of interest.
+EDAT- 2026/11/21 05:43
+MHDA- 2026/11/21 05:44
+PMCR- 2026/11/06
+CRDT- 2026/11/21 04:59
+PHST- 2026/01/30 00:00 [received]
+PHST- 2026/08/18 00:00 [revised]
+PHST- 2026/09/14 00:00 [accepted]
+PHST- 2026/11/21 05:44 [medline]
+PHST- 2026/11/21 05:43 [pubmed]
+PHST- 2026/11/21 04:59 [entrez]
+PHST- 2026/11/06 00:00 [pmc-release]
+AID - 10.3389/fonc.2026.1799622 [doi]
+PST - epublish
+SO  - Front Oncol. 2026 Nov 6;16:1799622. doi: 10.3389/fonc.2026.1799622. eCollection 
+      2026.
+
+PMID- 43065064
+OWN - NLM
+STAT- MEDLINE
+DCOM- 20261121
+LR  - 20261121
+IS  - 1477-7819 (Electronic)
+IS  - 1477-7819 (Linking)
+VI  - 24
+IP  - 1
+DP  - 2026 Aug 28
+TI  - A machine learning model for predicting early adverse outcomes after surgery in 
+      patients with early-onset rectal cancer: a two-center retrospective cohort study.
+LID - 10.1186/s12957-026-04563-5 [doi]
+LID - 437
+AB  - BACKGROUND: Patients often present at advanced stages of early-onset rectal 
+      cancer (EORC), which is becoming more common. Within a year following rectal 
+      resection, some patients experience early adverse outcomes (EAO), such as severe 
+      complications, recurrence, or death; however, there is currently no validated 
+      postoperative risk-stratification tool for this population. Current prognostic 
+      models concentrate on individual endpoints rather than the composite adversity 
+      spectrum that is pertinent to younger patients because they were mostly 
+      established in older cohorts. This work sought to create and externally validate 
+      a model for detecting EORC patients at greater risk of EAO using a stacking 
+      ensemble machine learning approach with SHAP interpretability in order to guide 
+      individualized postoperative surveillance and adjuvant therapy decisions. 
+      METHODS: In this two-center retrospective cohort study, 648 EORC patients from 
+      Center A (2020-2025) constituted the development cohort and 102 patients from 
+      Center B (2024-2025) the external validation cohort. Eleven individual machine 
+      learning models and a two-layer stacking ensemble (combining three base learners 
+      with logistic regression meta-learner) were trained. Model performance was 
+      assessed by area under the receiver operating characteristic curve (AUC), 
+      calibration, and decision curve analysis. RESULTS: Boruta feature selection 
+      identified eleven important predictors, with pathological T stage (pT), 
+      lymphovascular invasion (LVI), and pathological TNM stage (pTNM) contributing 
+      most to model predictions. The stacking ensemble outperformed all 11 individual 
+      models, achieving AUCs of 0.91 (95% CI 0.88-0.93) in the training set, 0.89 (95% 
+      CI 0.85-0.94) in the internal validation set, and 0.83 (95% CI 0.76-0.91) in the 
+      external validation cohort, with a Brier score of 0.1104 and sustained net 
+      benefit on decision curve analysis. An interactive web calculator was deployed 
+      for individualized risk assessment. CONCLUSION: An interpretable stacking 
+      ensemble model integrating SHAP analysis and a web-based calculator showed 
+      promising predictive performance for EAO following EORC surgery. Designed for 
+      postoperative use once pathology data are available, the model provides a 
+      comprehensive risk estimate to guide surveillance intensity and interdisciplinary 
+      adjuvant therapy decision-making.
+CI  - (c) 2026. The Author(s).
+FAU - Yue, Xiaotong
+AU  - Yue X
+AD  - Department of General Surgery, Affiliated Hospital of Qingdao University, 16# 
+      Jiangsu Road, Qingdao, 266000, China.
+AD  - Gastrointestinal Tumor Translational Medicine Research Institute, Qingdao 
+      University, Qingdao, China, 308# Ningxia Road.
+FAU - Zhang, Guanjun
+AU  - Zhang G
+AD  - Department of General Surgery, Affiliated Hospital of Qingdao University, 16# 
+      Jiangsu Road, Qingdao, 266000, China.
+AD  - Gastrointestinal Tumor Translational Medicine Research Institute, Qingdao 
+      University, Qingdao, China, 308# Ningxia Road.
+FAU - Cao, Hui
+AU  - Cao H
+AD  - Department of General Surgery, Affiliated Hospital of Qingdao University, 16# 
+      Jiangsu Road, Qingdao, 266000, China.
+AD  - Gastrointestinal Tumor Translational Medicine Research Institute, Qingdao 
+      University, Qingdao, China, 308# Ningxia Road.
+FAU - Zhao, Xiangyu
+AU  - Zhao X
+AD  - Department of Oncology, Yantai Yuhuangding Hospital, Yantai, China.
+FAU - Sun, Yuqi
+AU  - Sun Y
+AD  - Department of General Surgery, Affiliated Hospital of Qingdao University, 16# 
+      Jiangsu Road, Qingdao, 266000, China. 2018020748@qdu.edu.cn.
+AD  - Gastrointestinal Tumor Translational Medicine Research Institute, Qingdao 
+      University, Qingdao, China, 308# Ningxia Road. 2018020748@qdu.edu.cn.
+FAU - Zhang, Xingqi
+AU  - Zhang X
+AD  - Department of Vascular Surgery, Affiliated Hospital of Qingdao University, 
+      Qingdao, China. 953010485@qq.com.
+FAU - Zhou, Yanbing
+AU  - Zhou Y
+AD  - Department of General Surgery, Affiliated Hospital of Qingdao University, 16# 
+      Jiangsu Road, Qingdao, 266000, China. qdfyzhouyanbing@163.com.
+AD  - Gastrointestinal Tumor Translational Medicine Research Institute, Qingdao 
+      University, Qingdao, China, 308# Ningxia Road. qdfyzhouyanbing@163.com.
+LA  - eng
+GR  - 2025-WJKY155/the Qingdao Medical and Health Research Project/
+PT  - Journal Article
+PT  - Multicenter Study
+DEP - 20260828
+PL  - England
+TA  - World J Surg Oncol
+JT  - World journal of surgical oncology
+JID - 101170544
+SB  - IM
+MH  - Humans
+MH  - Retrospective Studies
+MH  - *Rectal Neoplasms/surgery/pathology
+MH  - Predictive Learning Models
+MH  - Prognosis
+MH  - *Machine Learning
+MH  - Female
+MH  - Male
+MH  - *Postoperative Complications/etiology/epidemiology/diagnosis
+MH  - Middle Aged
+MH  - Aged
+MH  - Ensemble Learning
+MH  - Risk Assessment/methods
+MH  - Prediction Algorithms
+MH  - Follow-Up Studies
+MH  - Classification Algorithms
+MH  - *Proctectomy/adverse effects
+MH  - *Neoplasm Recurrence, Local
+PMC - PMC13786683
+OTO - NOTNLM
+OT  - Early adverse outcomes
+OT  - Early-onset rectal cancer
+OT  - Machine learning
+OT  - Predictive model
+OT  - SHAP analysis
+OT  - Stacking
+COIS- Declarations. Ethics approval and consent to participate: This study was approved 
+      by the Affiliated Hospital of Qingdao University (Approval No.: QYFYWZLL50218) 
+      and was conducted in accordance with the Declaration of Helsinki. As 
+      retrospective data were used, written informed consent was waived. Consent for 
+      publication: Not applicable. Competing interests: The authors declare no 
+      competing interests.
+EDAT- 2026/11/21 05:43
+MHDA- 2026/11/21 05:44
+PMCR- 2026/08/28
+CRDT- 2026/11/20 23:52
+PHST- 2026/07/08 00:00 [received]
+PHST- 2026/08/23 00:00 [accepted]
+PHST- 2026/11/21 05:44 [medline]
+PHST- 2026/11/21 05:43 [pubmed]
+PHST- 2026/11/20 23:52 [entrez]
+PHST- 2026/08/28 00:00 [pmc-release]
+AID - 10.1186/s12957-026-04563-5 [pii]
+AID - 4563 [pii]
+AID - 10.1186/s12957-026-04563-5 [doi]
+PST - epublish
+SO  - World J Surg Oncol. 2026 Aug 28;24(1):437. doi: 10.1186/s12957-026-04563-5.
+
+PMID- 43064639
+OWN - NLM
+STAT- Publisher
+LR  - 20261120
+IS  - 1873-4022 (Electronic)
+IS  - 1873-4022 (Linking)
+DP  - 2026 Nov 20
+TI  - Exploratory comparison of DVH and dosiomic feature spaces for 
+      machine-learning-based prediction of radiation-induced xerostomia in 
+      head-and-neck cancer.
+LID - S0958-3947(26)00078-6 [pii]
+LID - 10.1016/j.meddos.2026.10.004 [doi]
+AB  - Normal tissue complication probability (NTCP) modeling for radiation-induced 
+      xerostomia in head-and-neck cancer (HNC) radiotherapy traditionally relies on 
+      dose-volume histogram (DVH) metrics that summarize dose distributions but discard 
+      spatial heterogeneity. Although 3-dimensional dosiomic descriptors have been 
+      proposed, their added potential utility remains unclear. To perform an 
+      exploratory comparison of DVH-based, dosiomic, and clinical feature frameworks 
+      for predicting early severe xerostomia using a reproducible machine-learning 
+      pipeline. This retrospective single-institution study included 60 HNC patients 
+      treated with helical tomotherapy. The endpoint was severe xerostomia at 3 months 
+      (University of Michigan Xerostomia Questionnaire [UMXQ] score >/= 60; 16/60 cases, 
+      27%). Six feature frameworks were evaluated alongside 2 baselines (mean parotid 
+      dose logistic regression; clinical-only model). Feature selection used analysis 
+      of variance (ANOVA) F-tests within each training fold (top 15 features). Random 
+      Forest and radial basis function support vector machine (RBF-SVM) classifiers 
+      were trained under stratified 5-fold cross-validation with 3 imbalance-handling 
+      strategies (original data, synthetic minority oversampling [SMOTE], 
+      class-weighted learning). Both baselines showed near-chance discrimination 
+      (clinical-only area under the receiver operating characteristic curve [AUC]  approximately  
+      0.49; mean parotid dose logistic regression AUC  approximately  0.50). Dosiomic-enriched 
+      frameworks yielded numerically higher AUCs; the DVH + dosiomics Random Forest 
+      configuration achieved the best observed performance (mean AUC  approximately  0.60). However, 
+      confidence intervals were wide and overlapping, and no statistically significant 
+      differences were detected. In this exploratory single-cohort analysis, 
+      dosiomic-based models showed only modest, nonsignificant performance differences 
+      relative to DVH-based models. These findings do not establish superiority of 
+      either feature space but support further investigation in larger, 
+      multi-institutional datasets.
+CI  - Copyright (c) 2026. Published by Elsevier Inc.
+FAU - Hajizadeh, Vida
+AU  - Hajizadeh V
+AD  - Department of Medical Physics, Isfahan University of Medical Sciences, Isfahan, 
+      Iran.
+FAU - EtehadTavakol, Mahnaz
+AU  - EtehadTavakol M
+AD  - Department of Medical Physics, Isfahan University of Medical Sciences, Isfahan, 
+      Iran.
+FAU - Roayaei, Mahnaz
+AU  - Roayaei M
+AD  - Department of Radiation Oncology, Seyed-al-Shohada Hospital, Isfahan, Iran.
+FAU - Shanei, Ahmad
+AU  - Shanei A
+AD  - Department of Medical Physics, Isfahan University of Medical Sciences, Isfahan, 
+      Iran. Electronic address: shanei@med.mui.ac.ir.
+LA  - eng
+PT  - Journal Article
+DEP - 20261120
+PL  - United States
+TA  - Med Dosim
+JT  - Medical dosimetry : official journal of the American Association of Medical 
+      Dosimetrists
+JID - 8908862
+SB  - IM
+OTO - NOTNLM
+OT  - Dose-volume histogram (DVH)
+OT  - Dosiomics
+OT  - Head-and-neck cancer
+OT  - Machine learning
+OT  - Normal tissue complication probability (NTCP)
+OT  - Xerostomia
+COIS- Conflict of Interest The authors (Vida Hajizadeh, Mahnaz EtehadTavakol, Mahnaz 
+      Roayaei, and Ahmad Shanei) declare that they have no conflicts of interest 
+      related to this work. No financial or personal relationships with any individuals 
+      or organizations have influenced the design, conduct, analysis, or reporting of 
+      this research.
+EDAT- 2026/11/20 23:38
+MHDA- 2026/11/20 23:38
+CRDT- 2026/11/20 21:58
+PHST- 2026/07/06 00:00 [received]
+PHST- 2026/10/05 00:00 [accepted]
+PHST- 2026/11/20 23:38 [medline]
+PHST- 2026/11/20 23:38 [pubmed]
+PHST- 2026/11/20 21:58 [entrez]
+AID - S0958-3947(26)00078-6 [pii]
+AID - 10.1016/j.meddos.2026.10.004 [doi]
+PST - aheadofprint
+SO  - Med Dosim. 2026 Nov 20:S0958-3947(26)00078-6. doi: 10.1016/j.meddos.2026.10.004.
+
+PMID- 43063928
+OWN - NLM
+STAT- MEDLINE
+DCOM- 20261120
+LR  - 20261120
+IS  - 1439-7803 (Electronic)
+IS  - 0044-2771 (Linking)
+VI  - 64
+IP  - 11
+DP  - 2026 Nov
+TI  - Prospective evaluation of deep-learning tools for the endoscopic detection of 
+      gastric precancerous conditions and eosinophilic esophagitis in a real-life 
+      cohort.
+PG  - 1751-1759
+LID - 10.1055/a-2857-8118 [doi]
+AB  - BACKGROUND: Neuronal-network-based methods have increasingly been applied to 
+      various tasks in gastrointestinal endoscopy, but prospective data are scarce. 
+      Recently, we published two Deep-Learning (DL) classifiers for the detection of 
+      gastric precancerous conditions (GPC) and eosinophilic esophagitis (EoE). Our aim 
+      was to investigate real-life performance of these tools in an unselected dataset 
+      of consecutive patients. PATIENTS AND METHODS: In total, 650 patients undergoing 
+      esophagogastroduodenoscopy were recruited. Endoscopists selected up to six images 
+      in predefined scope positions (Loc 1-4 proximal stomach; Loc 5-6 esophagus) for 
+      evaluation. Finally, 1681 images of 583 patients were analyzed for GPC. For EoE, 
+      936 images of 550 patients were analyzed. RESULTS: Among patients, 22/583 had 
+      GPC, and 7/550 presented with EoE. For the GPC classifier, there were many false 
+      positive predictions, especially for Loc2, whereas false negative tool 
+      predictions were relatively infrequent. The EoE tool showed fewer false positive 
+      results, false negative predictions were very uncommon. For both diseases the 
+      tool is better in avoiding false negative results while endoscopists were better 
+      in avoiding false positives. CONCLUSIONS: Clinical utility of the GPC classifier 
+      is limited because of false predictions. When only using images from a single 
+      endoscopic standard position (Loc1), the algorithm performs satisfactorily. The 
+      performance of the EoE algorithm is more stable under real-life conditions.
+CI  - Thieme. All rights reserved.
+FAU - Engel, Annika
+AU  - Engel A
+AD  - Saarland University, Chair for Clinical Bioinformatics, SL, Germany, Saarbrucken.
+FAU - Simon, Mandy
+AU  - Simon M
+AD  - Saarland University Hospital, Department of Medicine II, SL, Germany, Homburg.
+FAU - Guimaraes, Pedro
+AU  - Guimaraes P
+AD  - University of Coimbra, Coimbra Institute for Biomedical Imaging and Translational 
+      Research (CIBIT), Coimbra District, Portugal, Coimbra.
+FAU - Krawczyk, Marcin
+AU  - Krawczyk M
+AD  - University of Duisburg-Essen University Hospital Essen, Department of 
+      Gastroenterology, Hepatology and Transplant Medicine, NRW, Germany, Essen.
+AD  - University of Warsaw, Laboratory of Metabolic Liver Diseases, Centre for 
+      Preclinical Research, Masovian Voivodeship, Poland, Warsaw.
+FAU - Linn, Oliver
+AU  - Linn O
+AD  - Saarland University Hospital, Department of Medicine II, SL, Germany, Homburg.
+FAU - Lammert, Frank
+AU  - Lammert F
+AD  - Hannover Medical School, Center for Health Economics Research Hannover (CHERH), 
+      NDS, Germany, Hanover.
+FAU - Keller, Andreas
+AU  - Keller A
+AD  - Saarland University, Chair for Clinical Bioinformatics, SL, Germany, Saarbrucken.
+AD  - Saarland University, PharmaScienceHub, SL, Germany, Saarbrucken.
+FAU - Casper, Markus
+AU  - Casper M
+AD  - CaritasKlinikum Saarbrucken, Gastroenterology, Germany, Saarbrucken.
+AD  - Saarland University Hospital, Department of Medicine II, SL, Germany, Homburg.
+LA  - eng
+GR  - The computing infrastructure for this project was/Deutsche 
+      Forschungsgemeinschaft/
+PT  - Evaluation Study
+PT  - Journal Article
+TT  - Prospektive Evaluation von Deep-Learning Algorithmen zur Detektion von 
+      prakanzerosen Bedingungen des Magens und eosinophiler Osophagitis in einem 
+      Real-life Kollektiv.
+DEP - 20261120
+PL  - Germany
+TA  - Z Gastroenterol
+JT  - Zeitschrift fur Gastroenterologie
+JID - 0033370
+SB  - IM
+MH  - Humans
+MH  - *Deep Learning
+MH  - *Precancerous Conditions/diagnostic imaging/pathology/diagnosis
+MH  - *Eosinophilic Esophagitis/diagnostic imaging/pathology/diagnosis
+MH  - Female
+MH  - Male
+MH  - Reproducibility of Results
+MH  - Sensitivity and Specificity
+MH  - Middle Aged
+MH  - Prospective Studies
+MH  - *Stomach Neoplasms/diagnostic imaging/pathology
+MH  - Adult
+MH  - Cohort Studies
+MH  - *Image Interpretation, Computer-Assisted/methods
+MH  - Aged
+COIS- The authors declare that they have no conflict of interest.
+EDAT- 2026/11/20 23:38
+MHDA- 2026/11/20 23:39
+CRDT- 2026/11/20 18:33
+PHST- 2026/11/20 23:39 [medline]
+PHST- 2026/11/20 23:38 [pubmed]
+PHST- 2026/11/20 18:33 [entrez]
+AID - 10.1055/a-2857-8118 [doi]
+PST - ppublish
+SO  - Z Gastroenterol. 2026 Nov;64(11):1751-1759. doi: 10.1055/a-2857-8118. Epub 2026 
+      Nov 20.
+
+PMID- 43062009
+OWN - NLM
+STAT- Publisher
+LR  - 20261120
+IS  - 1744-8352 (Electronic)
+IS  - 1473-7159 (Linking)
+DP  - 2026 Nov 20
+TI  - Integrating miRNA bioinformatics and nanotechnology for precision diagnosis and 
+      therapy in hypertension.
+LID - 10.1080/14737159.2026.2767959 [doi]
+AB  - INTRODUCTION: Hypertension is a leading contributor to cardiovascular and renal 
+      morbidity worldwide, and its management remains largely empirical. MicroRNAs 
+      (miRNAs) regulate pathways central to blood-pressure homeostasis and are stable 
+      in the circulation, positioning them as candidate noninvasive biomarkers and 
+      therapeutic targets for precision antihypertensive strategies. AREAS COVERED: 
+      This review examines circulating miRNA signatures reported in hypertensive 
+      patients, including miR-21, miR-145, miR-122 and miR-155, and their association 
+      with target-organ damage. Discrepancies between cohorts are appraised in relation 
+      to sample matrix, comorbidities, detection platform and normalization, and the 
+      pre-analytical standardization required for reproducible measurement. Mechanistic 
+      roles in renin-angiotensin-aldosterone signaling, renal sodium handling, 
+      endothelial function and oxidative stress are discussed, with bioinformatics and 
+      machine-learning pipelines for biomarker discovery, their validation 
+      requirements, and preclinical nanocarrier platforms providing proof of concept 
+      for miRNA delivery without established clinical efficacy or safety. EXPERT 
+      OPINION: miRNA-guided diagnosis and therapy in hypertension remains preclinical; 
+      no miRNA nanomedicine has entered hypertension-focused clinical trials. Clinical 
+      translation will depend on harmonized sampling and normalization, externally 
+      validated multi-cohort machine-learning signatures, and nanocarriers with 
+      demonstrated cytosolic delivery and acceptable repeated-dose safety. Stepwise 
+      integration of these strands offers the most realistic route to translation.
+FAU - Salah, Akram N
+AU  - Salah AN
+AD  - Microbiology and Immunology Department, Faculty of Pharmacy, Badr University in 
+      Cairo (BUC), Badr City, Cairo, Egypt.
+FAU - Mansour, Reda M
+AU  - Mansour RM
+AD  - Zoology and Entomology Department, Faculty of Science, Capital University, Cairo, 
+      Egypt.
+AD  - Molecular Biology and Biotechnology Department, School of Biotechnology, Badr 
+      University in Cairo (BUC), Badr City, Cairo, Egypt.
+FAU - Abdel Mageed, Sherif S
+AU  - Abdel Mageed SS
+AD  - Pharmacology and Toxicology Department, Faculty of Pharmacy, Badr University in 
+      Cairo (BUC), Badr City, Cairo, Egypt.
+FAU - El-Dakroury, Walaa A
+AU  - El-Dakroury WA
+AD  - Department of Pharmaceutics and Industrial Pharmacy, Faculty of Pharmacy, Badr 
+      University in Cairo (BUC), Badr City, Cairo, Egypt.
+FAU - AlFarsi, Kareem
+AU  - AlFarsi K
+AD  - Clinical Pharmacist of Operating Room and Surgical Intensive Care Unit, 
+      Children's Cancer Hospital, Egypt.
+FAU - Sayed, Ghadir A
+AU  - Sayed GA
+AD  - Department of Biochemistry, Faculty of Pharmacy, Egyptian Russian University, 
+      Cairo, Egypt.
+FAU - Ibrahim, Asmaa A
+AU  - Ibrahim AA
+AD  - Department of Microbiology and Immunology, Faculty of Pharmacy, Ain Shams 
+      University, Organization of African Unity St, Cairo, Egypt.
+FAU - AbdAlhafiz, Asmaa I
+AU  - AbdAlhafiz AI
+AD  - Department of Microbiology and Immunology, Faculty of Pharmacy, Ain Shams 
+      University, Organization of African Unity St, Cairo, Egypt.
+FAU - Elshamy, Ann A
+AU  - Elshamy AA
+AD  - Department of Microbiology and Immunology, Faculty of Pharmacy, Ain Shams 
+      University, Organization of African Unity St, Cairo, Egypt.
+FAU - Mohammed, Osama A
+AU  - Mohammed OA
+AD  - Department of Pharmacology, College of Medicine, University of Bisha, Bisha, 
+      Saudi Arabia.
+FAU - Abokhalil, Rana N
+AU  - Abokhalil RN
+AD  - Department of Microbiology and Immunology, Faculty of Pharmacy, Ain Shams 
+      University, Organization of African Unity St, Cairo, Egypt.
+FAU - Megahed, Mohamed A
+AU  - Megahed MA
+AD  - Department of Pharmaceutics, Faculty of Pharmacy, Balagrae University, Benghazi, 
+      Libya.
+AD  - Department of Pharmaceutics and Pharmaceutical Technology, Faculty of Pharmacy, 
+      Egyptian Russian University, Badr City, Cairo, Egypt.
+FAU - Doghish, Ahmed S
+AU  - Doghish AS
+AD  - Department of Biochemistry, Faculty of Pharmacy, Badr University in Cairo (BUC), 
+      Badr City, Cairo, Egypt.
+AD  - Biochemistry and Molecular Biology Department, Faculty of Pharmacy (Boys), 
+      Al-Azhar University, Nasr City, Egypt.
+LA  - eng
+PT  - Journal Article
+PT  - Review
+DEP - 20261120
+PL  - England
+TA  - Expert Rev Mol Diagn
+JT  - Expert review of molecular diagnostics
+JID - 101120777
+SB  - IM
+OTO - NOTNLM
+OT  - MicroRNAs
+OT  - bioinformatics
+OT  - biomarkers
+OT  - hypertension
+OT  - machine learning
+OT  - nanoparticle-based delivery
+EDAT- 2026/11/20 11:30
+MHDA- 2026/11/20 11:30
+CRDT- 2026/11/20 07:42
+PHST- 2026/11/20 11:30 [medline]
+PHST- 2026/11/20 11:30 [pubmed]
+PHST- 2026/11/20 07:42 [entrez]
+AID - 10.1080/14737159.2026.2767959 [doi]
+PST - aheadofprint
+SO  - Expert Rev Mol Diagn. 2026 Nov 20. doi: 10.1080/14737159.2026.2767959.
+
+PMID- 43060759
+OWN - NLM
+STAT- PubMed-not-MEDLINE
+DCOM- 20261120
+LR  - 20261120
+IS  - 2666-3287 (Electronic)
+IS  - 2666-3287 (Linking)
+VI  - 29
+DP  - 2026 Dec
+TI  - Development and validation of natural-language processing models for automated 
+      melanoma service-level monitoring.
+PG  - 167-178
+LID - 10.1016/j.jdin.2026.09.019 [doi]
+AB  - BACKGROUND: Routine monitoring of melanoma screening quality is hindered by the 
+      unstructured nature of pathology reports. OBJECTIVE: To develop and externally 
+      validate a natural-language processing pipeline to extract melanoma presence, 
+      invasiveness, and Breslow thickness from pathology reports. TYPE OF STUDY: 
+      Retrospective two-center observational study for natural-language processing 
+      model development and validation. METHODS: We used dermatology pathology reports 
+      for suspected melanocytic tumors from Parc Tauli Hospital (1996-2019) for 
+      development/internal testing and an independent Vall d'Hebron cohort (2025) for 
+      external validation. Catalan and Spanish sample-level texts were manually 
+      annotated. Rule-based, classical machine learning, and public transformer-based 
+      comparators were evaluated. Final modules were selected on the development set, 
+      chained sequentially, and evaluated end-to-end. RESULTS: In external end-to-end 
+      validation, melanoma detection achieved accuracy, recall, precision, and F1-score 
+      of 0.979, 0.909, 0.909, and 0.909. Invasive melanoma identification achieved 
+      recall 0.941, precision 0.842, and F1-score 0.889. Breslow routing/completeness 
+      detection achieved recall 1.000, precision 0.872, and F1-score 0.931. Numeric 
+      Breslow extraction showed utility/coverage 0.789 and Exact@+/-0.1 mm 1.000 among 
+      returned values. Performance was lower than in internal testing, particularly for 
+      melanoma detection and numeric Breslow coverage. LIMITATIONS: Reporting 
+      conventions and language mix may limit generalizability. Tumor-stage outputs are 
+      Breslow-based proxies, not complete American Joint Committee on Cancer staging. 
+      CONCLUSION: Automated extraction of melanoma indicators may enable scalable 
+      service-level benchmarking after local validation.
+CI  - (c) 2026 The Authors.
+FAU - Corbacho-Monne, Marc
+AU  - Corbacho-Monne M
+AD  - Department of Dermatology, Parc Tauli University Hospital, Sabadell, Spain.
+AD  - Institut d'Investigacio i Innovacio Parc Tauli (I3PT-CERCA), Sabadell, Spain.
+AD  - Universitat Autonoma de Barcelona, Bellaterra, Spain.
+FAU - Bonet, Tara
+AU  - Bonet T
+AD  - Catalan Health Service, Barcelona, Spain.
+AD  - Digitalization for the Sustainability of the Healthcare System (DS3) Research 
+      Group, Barcelona, Spain.
+AD  - Universitat de Barcelona (UB), Barcelona, Spain.
+FAU - Valero-Bover, Damia
+AU  - Valero-Bover D
+AD  - Catalan Health Service, Barcelona, Spain.
+AD  - Digitalization for the Sustainability of the Healthcare System (DS3) Research 
+      Group, Barcelona, Spain.
+AD  - Universitat de Barcelona (UB), Barcelona, Spain.
+FAU - Lara-Moya, Aida
+AU  - Lara-Moya A
+AD  - Department of Dermatology, Parc Tauli University Hospital, Sabadell, Spain.
+AD  - Institut d'Investigacio i Innovacio Parc Tauli (I3PT-CERCA), Sabadell, Spain.
+FAU - Onieva, Ricard
+AU  - Onieva R
+AD  - Department of Dermatology, Parc Tauli University Hospital, Sabadell, Spain.
+AD  - Institut d'Investigacio i Innovacio Parc Tauli (I3PT-CERCA), Sabadell, Spain.
+FAU - Saez, Empar
+AU  - Saez E
+AD  - Department of Dermatology, Parc Tauli University Hospital, Sabadell, Spain.
+AD  - Institut d'Investigacio i Innovacio Parc Tauli (I3PT-CERCA), Sabadell, Spain.
+FAU - Sabat-Santandreu, Mireia
+AU  - Sabat-Santandreu M
+AD  - Department of Dermatology, Parc Tauli University Hospital, Sabadell, Spain.
+AD  - Institut d'Investigacio i Innovacio Parc Tauli (I3PT-CERCA), Sabadell, Spain.
+FAU - Ferrer-Fabrega, Berta
+AU  - Ferrer-Fabrega B
+AD  - Department of Pathological Anatomy, Vall d'Hebron University Hospital, Barcelona, 
+      Spain.
+FAU - Gomez-Tomas, Alvaro
+AU  - Gomez-Tomas A
+AD  - Department of Dermatology, Vall d'Hebron University Hospital, Barcelona, Spain.
+FAU - Rodenas, Pepi
+AU  - Rodenas P
+AD  - Catalan Health Service, Barcelona, Spain.
+FAU - Caballe-Tomas, Guillem
+AU  - Caballe-Tomas G
+AD  - Digitalization for the Sustainability of the Healthcare System (DS3) Research 
+      Group, Barcelona, Spain.
+FAU - Nogueras, Maria Mercedes
+AU  - Nogueras MM
+AD  - Digitalization for the Sustainability of the Healthcare System (DS3) Research 
+      Group, Barcelona, Spain.
+AD  - Fundacio Tic Salut i Social (FTSS), Barcelona, Spain.
+FAU - Michelena, Xabier
+AU  - Michelena X
+AD  - Catalan Health Service, Barcelona, Spain.
+AD  - Digitalization for the Sustainability of the Healthcare System (DS3) Research 
+      Group, Barcelona, Spain.
+FAU - Piera-Jimenez, Jordi
+AU  - Piera-Jimenez J
+AD  - Digitalization for the Sustainability of the Healthcare System (DS3) Research 
+      Group, Barcelona, Spain.
+AD  - Fundacio Tic Salut i Social (FTSS), Barcelona, Spain.
+FAU - Carot-Sans, Gerard
+AU  - Carot-Sans G
+AD  - Catalan Health Service, Barcelona, Spain.
+AD  - Digitalization for the Sustainability of the Healthcare System (DS3) Research 
+      Group, Barcelona, Spain.
+FAU - Ramiro-Pareta, Marina
+AU  - Ramiro-Pareta M
+AD  - Digitalization for the Sustainability of the Healthcare System (DS3) Research 
+      Group, Barcelona, Spain.
+AD  - Fundacio Tic Salut i Social (FTSS), Barcelona, Spain.
+LA  - eng
+PT  - Journal Article
+DEP - 20261015
+PL  - United States
+TA  - JAAD Int
+JT  - JAAD international
+JID - 101774762
+PMC - PMC13782942
+OTO - NOTNLM
+OT  - artificial intelligence
+OT  - dermatopathology
+OT  - health services research
+OT  - machine learning
+OT  - melanocytic lesions
+OT  - melanoma
+OT  - natural language processing
+OT  - pathology reports
+OT  - pigmented lesions
+COIS- None disclosed.
+EDAT- 2026/11/20 11:30
+MHDA- 2026/11/20 11:31
+PMCR- 2026/10/15
+CRDT- 2026/11/20 06:27
+PHST- 2026/09/28 00:00 [accepted]
+PHST- 2026/11/20 11:31 [medline]
+PHST- 2026/11/20 11:30 [pubmed]
+PHST- 2026/11/20 06:27 [entrez]
+PHST- 2026/10/15 00:00 [pmc-release]
+AID - S2666-3287(26)00188-4 [pii]
+AID - 10.1016/j.jdin.2026.09.019 [doi]
+PST - epublish
+SO  - JAAD Int. 2026 Oct 15;29:167-178. doi: 10.1016/j.jdin.2026.09.019. eCollection 
+      2026 Dec.
+
+PMID- 43058544
+OWN - NLM
+STAT- MEDLINE
+DCOM- 20261119
+LR  - 20261120
+IS  - 1471-2407 (Electronic)
+IS  - 1471-2407 (Linking)
+VI  - 26
+IP  - 1
+DP  - 2026 Aug 25
+TI  - Parallel multi-omics profiling of endometrial cancer tissue and serum with 
+      development of a combined serum biomarker model.
+LID - 10.1186/s12885-026-16647-2 [doi]
+LID - 1472
+AB  - OBJECTIVE: The aim of this study was to integrate proteomic and metabolomic 
+      datasets derived from tissue and serum samples of patients with endometrial 
+      cancer (EC) to comprehensively characterize the molecular landscape associated 
+      with the disease. METHODS: A total of 60 patients with EC and 32 healthy controls 
+      were included. Tissue and serum samples were analyzed using data-independent 
+      acquisition proteomics together with metabolomics platforms. Molecular 
+      characteristics were investigated through differential analyses followed by 
+      pathway enrichment evaluation. In addition, machine learning approaches were 
+      applied to identify serum-derived biomarkers and to develop predictive diagnostic 
+      models. RESULTS: A total of 8,542 proteins and 576 metabolites were identified in 
+      tissue samples, whereas 465 proteins and 405 metabolites were identified in serum 
+      samples. Tissue-level analysis demonstrated predominant enrichment in oncogenic 
+      signaling pathways, including the RAS-RAF-MAPK cascade, along with metabolic 
+      pathways associated with amino acid and nucleotide metabolism. In contrast, serum 
+      profiles reflected broader systemic alterations, particularly involving 
+      immune-related processes, platelet activation, complement cascade pathways, and 
+      metabolism of branched-chain amino acids. Integration of serum multi-omics data 
+      identified CFHR3, LAMP2, L-valine, and L-isoleucine as candidate biomarkers. The 
+      multi-omics combined predictive model achieved an average area under the curve of 
+      0.98, demonstrating substantially improved performance compared with models based 
+      on individual proteins or metabolites. CONCLUSION: Distinct molecular 
+      characteristics were observed between EC tissue and serum. The serum-based 
+      multi-omics predictive model demonstrated strong diagnostic performance and 
+      identified a candidate biomarker panel with potential utility for non-invasive 
+      detection of EC.
+CI  - (c) 2026. The Author(s).
+FAU - Huang, Xiao-Chen
+AU  - Huang XC
+AD  - Laboratory Department, China-Japan Union Hospital, No.126 Ziyou Road, Xiantai 
+      Street, Changchun, Jilin Province, 130033, China.
+FAU - Wu, Tian-Ge
+AU  - Wu TG
+AD  - Department of Blood Transfusion, The Second Hospital of Jilin University, 
+      Changchun, 130041, China.
+FAU - Liu, Qian-Yu
+AU  - Liu QY
+AD  - Department of Gynecology, China-Japan Union Hospital of Jilin University, No.126 
+      Ziyou Road, Xiantai Street, Changchun, Jilin, 130000, China.
+FAU - Lao, Xue-Wei
+AU  - Lao XW
+AD  - Department of Gynecology, China-Japan Union Hospital of Jilin University, No.126 
+      Ziyou Road, Xiantai Street, Changchun, Jilin, 130000, China.
+FAU - Pan, Ying
+AU  - Pan Y
+AD  - Department of Gynecology, China-Japan Union Hospital of Jilin University, No.126 
+      Ziyou Road, Xiantai Street, Changchun, Jilin, 130000, China. panying@jlu.edu.cn.
+FAU - He, Cheng-Yan
+AU  - He CY
+AD  - Laboratory Department, China-Japan Union Hospital, No.126 Ziyou Road, Xiantai 
+      Street, Changchun, Jilin Province, 130033, China. cyhe@jlu.edu.cn.
+LA  - eng
+GR  - 3206750 2024-3.6/Wu Jieping Medical Fund/
+PT  - Journal Article
+DEP - 20260825
+PL  - England
+TA  - BMC Cancer
+JT  - BMC cancer
+JID - 100967800
+RN  - 0 (Biomarkers, Tumor)
+SB  - IM
+MH  - Humans
+MH  - Female
+MH  - *Endometrial Neoplasms/blood/metabolism/diagnosis/pathology
+MH  - *Biomarkers, Tumor/blood/metabolism
+MH  - Multiomics
+MH  - *Metabolomics/methods
+MH  - *Proteomics/methods
+MH  - Middle Aged
+MH  - Case-Control Studies
+MH  - Aged
+MH  - Metabolome
+PMC - PMC13783720
+OTO - NOTNLM
+OT  - Endometrial cancer
+OT  - Metabolomics
+OT  - Multi-omics
+OT  - Predictive model
+OT  - Proteomics
+COIS- Declarations. Ethics approval and consent to participate: This study was 
+      conducted in accordance with the declaration of Helsinki.This study was conducted 
+      with approval from the Ethics Committee of China-Japan Union Hospital 
+      (2024-KYYS-124). A written informed consent was obtained from all participants. 
+      Consent for publication: Not applicable. Competing interests: The authors declare 
+      no competing interests.
+EDAT- 2026/11/20 05:30
+MHDA- 2026/11/20 05:31
+PMCR- 2026/08/25
+CRDT- 2026/11/19 23:38
+PHST- 2026/04/27 00:00 [received]
+PHST- 2026/07/27 00:00 [accepted]
+PHST- 2026/11/20 05:31 [medline]
+PHST- 2026/11/20 05:30 [pubmed]
+PHST- 2026/11/19 23:38 [entrez]
+PHST- 2026/08/25 00:00 [pmc-release]
+AID - 10.1186/s12885-026-16647-2 [pii]
+AID - 16647 [pii]
+AID - 10.1186/s12885-026-16647-2 [doi]
+PST - epublish
+SO  - BMC Cancer. 2026 Aug 25;26(1):1472. doi: 10.1186/s12885-026-16647-2.
+
+PMID- 43056748
+OWN - NLM
+STAT- Publisher
+LR  - 20261119
+IS  - 1752-7163 (Electronic)
+IS  - 1752-7155 (Linking)
+DP  - 2026 Nov 19
+TI  - Faecal volatile organic compounds to non-invasively detect colorectal dysplasia 
+      in inflammatory bowel disease.
+LID - 10.1088/1752-7163/aec46e [doi]
+AB  - Background&#xD;Colonoscopy surveillance for colorectal cancer (CRC) is invasive, 
+      burdensome and costly for patients with inflammatory bowel disease (IBD). 
+      &#xD;Aim&#xD;To reduce colonoscopy frequency, we assessed the potential of faecal 
+      volatile organic compounds (VOCs) as non-invasive biomarkers to detect colorectal 
+      dysplasia in IBD.&#xD;Methods&#xD;Exploratory study in which patients with IBD 
+      collected faeces in the three months before surveillance colonoscopy. Faecal VOCs 
+      were analysed using field asymmetric ion mobility spectrometry followed by 
+      machine learning pipelines. Mucosal remission was defined as Mayo 0-1 (ulcerative 
+      colitis), SES-CD 0-2 (Crohn's Disease) or Rutgeerts i0-i1 (postoperative Crohn's 
+      disease).&#xD;Results&#xD;Among 46 included patients (median 57 years, 54% male, 
+      63% ulcerative colitis), 14 patients had dysplasia at colonoscopy, which was 
+      mostly low-grade and did not involve CRC. During mucosal remission (the ideal 
+      setting for surveillance), faecal VOCs detected colorectal dysplasia with 100% 
+      sensitivity at 50% specificity. Irrespective of mucosal activity - which would be 
+      unknown at the time of future faeces sampling - colorectal dysplasia was detected 
+      with 93% sensitivity at 38% specificity.&#xD;Conclusions&#xD;Faecal VOCs may have 
+      potential to detect (early stage) colorectal dysplasia in IBD. Our results serve 
+      as a stepping stone for large validation studies that also consider accuracy for 
+      advanced dysplasia, patient acceptability, and confounders - in an effort to 
+      reduce colonoscopy burden in IBD.
+CI  - (c) 2026 IOP Publishing Ltd. All rights, including for text and data mining, 
+      artificial intelligence training and development, machine learning and similar 
+      technologies, are reserved.
+FAU - van Liere, Elsa L S A
+AU  - van Liere ELSA
+AUID- ORCID: 0000-0003-4826-3443
+AD  - Amsterdam UMC Locatie VUmc, De Boelelaan 1118, Amsterdam, 110, 1007 MB, 
+      Netherlands.
+FAU - Hopperus Buma, Alexandra
+AU  - Hopperus Buma A
+AD  - Amsterdam UMC Locatie VUmc, De Boelelaan 1118, Amsterdam, 1007 MB, Netherlands.
+FAU - Stewart, Trenton
+AU  - Stewart T
+AD  - Warwick Medical School, Health Centre Road, Coventry, England, CV4 7AL, United 
+      Kingdom of Great Britain and Northern Ireland.
+FAU - Bosch, Sofie
+AU  - Bosch S
+AD  - Amsterdam UMC Locatie VUmc, De Boelelaan 1118, Amsterdam, 1007 MB, Netherlands.
+FAU - De Boer, Nanne
+AU  - De Boer N
+AD  - Vrije Universiteit Amsterdam, De Boelelaan 1105, Amsterdam, Noord-Holland, 1081 
+      HV, Netherlands.
+FAU - Peters, Charlotte
+AU  - Peters C
+AD  - Diakonessenhuis Utrecht Zeist Doorn Locatie Utrecht, Bosboomstraat 1, Utrecht, 
+      3508 TG, Netherlands.
+LA  - eng
+PT  - Journal Article
+DEP - 20261119
+PL  - England
+TA  - J Breath Res
+JT  - Journal of breath research
+JID - 101463871
+SB  - IM
+OTO - NOTNLM
+OT  - Volatile organic compounds
+OT  - biomarkers
+OT  - colorectal cancer
+OT  - inflammatory bowel disease
+EDAT- 2026/11/19 23:29
+MHDA- 2026/11/19 23:29
+CRDT- 2026/11/19 17:53
+PHST- 2026/11/19 23:29 [medline]
+PHST- 2026/11/19 23:29 [pubmed]
+PHST- 2026/11/19 17:53 [entrez]
+AID - 10.1088/1752-7163/aec46e [doi]
+PST - aheadofprint
+SO  - J Breath Res. 2026 Nov 19. doi: 10.1088/1752-7163/aec46e.
+
+PMID- 43054407
+OWN - NLM
+STAT- PubMed-not-MEDLINE
+DCOM- 20261119
+LR  - 20261119
+IS  - 1664-302X (Print)
+IS  - 1664-302X (Electronic)
+IS  - 1664-302X (Linking)
+VI  - 17
+DP  - 2026
+TI  - Exploratory integrated analysis of the microbiome and host transcriptome reveals 
+      correlations between the intratumoral microbiota and esophageal squamous cell 
+      carcinoma.
+PG  - 1974338
+LID - 10.3389/fmicb.2026.1974338 [doi]
+LID - 1974338
+AB  - BACKGROUND: The intratumoral microbiota can affect the occurrence, development, 
+      and prognosis of esophageal squamous cell carcinoma (ESCC) through various 
+      mechanisms. This study explored the relationship between key genes and key 
+      microorganisms in ESCC. METHODS: A systematic multiomic integration pipeline was 
+      applied to analyze the transcriptomic and 16S rRNA sequencing data of cancerous 
+      and paracancerous tissues obtained from patients with ESCC. Differential 
+      expression analysis, protein-protein interaction networks, and machine learning 
+      algorithms were successively used to identify key host genes in ESCC. Notably, 
+      gene set enrichment analysis (GSEA) and immune infiltration analysis were 
+      employed to investigate relevant mechanisms. Subsequently, differential abundance 
+      analysis and machine learning were used to elucidate key intratumoral 
+      microorganisms. Finally, a combined multiomic analysis using the Data Integration 
+      Analysis for Biomarker discovery using Latent cOmponents (DIABLO) framework and 
+      Spearman correlation networks (CIRCOS) was employed to explore synergistic 
+      host-microbe associations. RESULTS: TNNC2, CTHRC1, MMP10, CGAS, IL18, SERPINE1, 
+      CCNA1, and POSTN were identified as key genes. GSEA revealed that key genes were 
+      mainly involved in the cell cycle, indicating that cell cycle disorders might 
+      affect the progression of ESCC. The enrichment scores of seven types of immune 
+      cells significantly changed during ESCC progression. Additionally, 14 
+      differentially abundant microorganisms were detected, and four key microorganisms 
+      were identified: Lachnoanaerobaculum, Fusobacterium, Actinomyces, and 
+      Capnocytophaga. Among them, Lachnoanaerobaculum was associated with multiple key 
+      genes, including POSTN, MMP10, CTHRC1, and CGAS. Exploratory DIABLO analysis 
+      highlighted concordant variation of the selected transcriptomic and microbiomic 
+      features between ESCC and adjacent nontumor tissue tissues. CONCLUSION: Eight 
+      host genes and four microbial genera were identified as candidate ESCC-associated 
+      features. Given the small cohort and lack of independent validation, these 
+      findings should be considered preliminary and confirmation in larger independent 
+      cohorts is required.
+CI  - Copyright (c) 2026 Yang, He, Wang, Jin, Zhang, Que, Lv and Gou.
+FAU - Yang, Kai
+AU  - Yang K
+AD  - Department of Thoracic Surgery, The Fourth Hospital of Hebei Medical University, 
+      Shijiazhuang, China.
+FAU - He, Shengliang
+AU  - He S
+AD  - First Department of Thoracic Surgery, Gansu Provincial Hospital, Lanzhou, China.
+FAU - Wang, Qi
+AU  - Wang Q
+AD  - First Clinical Medical School, Gansu University of Chinese Medicine, Lanzhou, 
+      China.
+FAU - Jin, Dacheng
+AU  - Jin D
+AD  - First Department of Thoracic Surgery, Gansu Provincial Hospital, Lanzhou, China.
+FAU - Zhang, Yanan
+AU  - Zhang Y
+AD  - First Clinical Medical School, Gansu University of Chinese Medicine, Lanzhou, 
+      China.
+FAU - Que, Changhao
+AU  - Que C
+AD  - First Clinical Medical School, Gansu University of Chinese Medicine, Lanzhou, 
+      China.
+FAU - Lv, Huilai
+AU  - Lv H
+AD  - Department of Thoracic Surgery, The Fourth Hospital of Hebei Medical University, 
+      Shijiazhuang, China.
+FAU - Gou, Yunjiu
+AU  - Gou Y
+AD  - First Department of Thoracic Surgery, Gansu Provincial Hospital, Lanzhou, China.
+LA  - eng
+PT  - Journal Article
+DEP - 20261104
+PL  - Switzerland
+TA  - Front Microbiol
+JT  - Frontiers in microbiology
+JID - 101548977
+PMC - PMC13778129
+OTO - NOTNLM
+OT  - 16S rRNA
+OT  - esophageal squamous cell carcinoma
+OT  - intratumoral microbiota
+OT  - multiomics
+OT  - transcriptome sequencing
+COIS- The author(s) declared that this work was conducted in the absence of any 
+      commercial or financial relationships that could be construed as a potential 
+      conflict of interest.
+EDAT- 2026/11/19 18:02
+MHDA- 2026/11/19 18:03
+PMCR- 2026/11/04
+CRDT- 2026/11/19 05:43
+PHST- 2026/08/21 00:00 [received]
+PHST- 2026/10/23 00:00 [revised]
+PHST- 2026/10/26 00:00 [accepted]
+PHST- 2026/11/19 18:03 [medline]
+PHST- 2026/11/19 18:02 [pubmed]
+PHST- 2026/11/19 05:43 [entrez]
+PHST- 2026/11/04 00:00 [pmc-release]
+AID - 10.3389/fmicb.2026.1974338 [doi]
+PST - epublish
+SO  - Front Microbiol. 2026 Nov 4;17:1974338. doi: 10.3389/fmicb.2026.1974338. 
+      eCollection 2026.

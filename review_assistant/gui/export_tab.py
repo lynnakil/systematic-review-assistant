@@ -1,0 +1,101 @@
+"""Export tab: save the clean paper list and the session report."""
+from pathlib import Path
+from tkinter import filedialog, messagebox
+
+import customtkinter as ctk
+
+from review_assistant.exports import export_clean_csv, export_session_json
+from review_assistant.review_queue import pairs_needing_review
+from review_assistant.session_summary import summarize_session
+
+
+class ExportTab:
+    """Shows a summary of the session and saves the results to files."""
+
+    def __init__(self, parent: ctk.CTkFrame, session) -> None:
+        self.session = session
+
+        self.summary = ctk.CTkLabel(parent, text="", anchor="w", justify="left")
+        self.summary.pack(fill="x", padx=15, pady=(15, 10))
+
+        buttons = ctk.CTkFrame(parent, fg_color="transparent")
+        buttons.pack(fill="x", padx=10, pady=5)
+        ctk.CTkButton(buttons, text="Save clean paper list (CSV)",
+                      command=self.save_csv).pack(side="left", padx=5)
+        ctk.CTkButton(buttons, text="Save session report (JSON)",
+                      command=self.save_report).pack(side="left", padx=5)
+
+        self.message = ctk.CTkLabel(parent, text="", anchor="w", text_color="gray70")
+        self.message.pack(fill="x", padx=15, pady=10)
+
+        self.refresh()
+
+    def ready(self) -> bool:
+        """True once duplicates have been searched; shows a message otherwise."""
+        if self.session.clean_papers is None:
+            messagebox.showinfo("Nothing to export yet",
+                                "Load files in the Import tab and click Find duplicates first.")
+            return False
+        return True
+
+    def counts(self) -> dict[str, int]:
+        return summarize_session(self.session.papers, self.session.clean_papers,
+                                 self.session.duplicates_removed, self.session.review_decisions)
+
+    def refresh(self) -> None:
+        """Update the summary. Called each time the user opens this tab."""
+        self.message.configure(text="")
+        if self.session.clean_papers is None:
+            self.summary.configure(text="Nothing to export yet.\n"
+                                        "Load files in the Import tab, then run Find duplicates.")
+            return
+        c = self.counts()
+        self.summary.configure(text=(
+            f"{c['imported']:,} imported  ·  {c['removed_automatically']} removed automatically  ·  "
+            f"{c['pairs_decided_by_user']} pair{'' if c['pairs_decided_by_user'] == 1 else 's'} decided by you ({c['removed_by_user']} removed)  ·  "
+            f"{c['papers_left']:,} papers left"))
+
+    def save_csv(self) -> None:
+        """Save the papers left after duplicate removal."""
+        if not self.ready():
+            return
+        path = filedialog.asksaveasfilename(title="Save clean paper list", defaultextension=".csv",
+                                            initialfile="clean_papers.csv",
+                                            filetypes=[("CSV file", "*.csv")])
+        if not path:
+            return
+        try:
+            export_clean_csv(self.session.clean_papers, path)
+        except OSError as error:
+            messagebox.showerror("Could not save file", str(error))
+            return
+        self.message.configure(text=f"Saved {len(self.session.clean_papers):,} papers to {Path(path).name}")
+
+    def save_report(self) -> None:
+        """Save a JSON record of everything done in this session."""
+        if not self.ready():
+            return
+        path = filedialog.asksaveasfilename(title="Save session report", defaultextension=".json",
+                                            initialfile="session_report.json",
+                                            filetypes=[("JSON file", "*.json")])
+        if not path:
+            return
+
+        decided = {(d["paper1"], d["paper2"]) for d in self.session.review_decisions}
+        pending = pairs_needing_review(self.session.matches, self.session.clean_papers, decided)
+        try:
+            export_session_json(
+                filepath=path,
+                files_loaded=self.session.files_loaded,
+                settings={"fuzzy_threshold": 80},
+                counts=self.counts(),
+                duplicate_matches=self.session.matches,
+                pending_review=pending.to_dict(orient="records"),
+                review_decisions=self.session.review_decisions,
+            )
+        except OSError as error:
+            messagebox.showerror("Could not save file", str(error))
+            return
+
+        note = f"  ({len(pending)} pairs still not reviewed)" if len(pending) else ""
+        self.message.configure(text=f"Saved session report to {Path(path).name}{note}")

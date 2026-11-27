@@ -1,0 +1,14 @@
+{
+    "experiment": "Controlled cross-source simulation",
+    "pubmed_records": 10,
+    "simulated_scopus_records": 5,
+    "total_records": 15,
+    "true_positives": 5,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "duplicates_removed": 5,
+    "unique_records": 10,
+    "note": "Simulated Scopus records were derived from PubMed metadata."
+}

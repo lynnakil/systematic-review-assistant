@@ -1,0 +1,3 @@
+Article Title	Authors	Publication Year	Source Title	DOI	Abstract
+Artificial Intelligence in Healthcare	Smith, J; Lee, A	2024	Medical AI Journal	10.1234/abc	This paper studies AI in healthcare.
+Applications of AI in Medical Research	Wilson, K	2025	Research Technology	10.8888/xyz	This paper explores AI applications.

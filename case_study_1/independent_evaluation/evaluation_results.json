@@ -1,0 +1,22 @@
+{
+    "case_study": "Independent metadata-verified evaluation",
+    "total_input_records": 59,
+    "labeled_pairs": 49,
+    "true_positives": 10,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "true_negatives": 39,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "detected_pairs_outside_labeled_set": 0,
+    "methodology": "Ten PubMed publications were searched by title in OpenAlex. The resulting 49 candidate pairs were labeled using matching DOI/PMID identifiers and manual publication-metadata review.",
+    "limitations": [
+        "Title-search-enriched evaluation sample, not random sampling.",
+        "Positive pairs shared both DOI and PMID.",
+        "Negative labels were based on metadata review, not full texts.",
+        "OpenAlex evaluation records had empty author and year fields.",
+        "Results do not establish generalization to unseen datasets."
+    ],
+    "evaluated_at_utc": "2026-11-23T20:59:05.569420+00:00"
+}

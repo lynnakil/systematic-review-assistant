@@ -1,0 +1,50 @@
+{
+    "files_loaded": [
+        "pubmed_sample.nbib",
+        "scopus_sample.csv",
+        "wos_sample.txt"
+    ],
+    "settings": {
+        "fuzzy_threshold": 80
+    },
+    "counts": {
+        "imported": 7,
+        "removed": 2,
+        "remaining": 5
+    },
+    "duplicate_matches": [
+        {
+            "paper1": "R000001",
+            "paper2": "R000003",
+            "similarity": 100.0,
+            "status": "Confirmed duplicate"
+        },
+        {
+            "paper1": "R000001",
+            "paper2": "R000006",
+            "similarity": 100.0,
+            "status": "Confirmed duplicate"
+        },
+        {
+            "paper1": "R000002",
+            "paper2": "R000004",
+            "similarity": 75.0,
+            "status": "Identifier conflict - review"
+        },
+        {
+            "paper1": "R000003",
+            "paper2": "R000006",
+            "similarity": 100.0,
+            "status": "Confirmed duplicate"
+        }
+    ],
+    "pending_review": [
+        {
+            "paper1": "R000002",
+            "paper2": "R000004",
+            "similarity": 75.0,
+            "status": "Identifier conflict - review"
+        }
+    ],
+    "review_decisions": []
+}

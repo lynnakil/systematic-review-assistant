@@ -1,0 +1,6 @@
+record_id,title,authors,year,journal,doi,pmid,abstract,source
+R000001,Artificial Intelligence in Healthcare,"Smith J, Lee A",2024,Medical AI Journal,10.1234/abc,12345678,This paper studies AI in healthcare.,PubMed
+R000002,Deep Learning for Disease Detection,Brown K,2023,Health Technology Journal,10.5678/xyz,87654321,This study explores deep learning.,PubMed
+R000004,Machine Learning for Cancer Detection,"Brown, Johnson",2023,,10.5678/xyz,,,Scopus
+R000005,Deep Learning in Medicine,"Williams, Davis",2025,,10.9999/def,,,Scopus
+R000007,Applications of AI in Medical Research,"Wilson, K",2025,Research Technology,10.8888/xyz,,This paper explores AI applications.,Web of Science

@@ -1,0 +1,48 @@
+{
+    "files_loaded": [
+        "real_pubmed.nbib",
+        "OpenAlex API"
+    ],
+    "settings": {
+        "fuzzy_threshold": 80
+    },
+    "counts": {
+        "imported": 15,
+        "removed": 5,
+        "remaining": 10
+    },
+    "duplicate_matches": [
+        {
+            "paper1": "P0001",
+            "paper2": "O0001",
+            "similarity": 100.0,
+            "status": "Confirmed duplicate"
+        },
+        {
+            "paper1": "P0002",
+            "paper2": "O0002",
+            "similarity": 100.0,
+            "status": "Confirmed duplicate"
+        },
+        {
+            "paper1": "P0003",
+            "paper2": "O0003",
+            "similarity": 100.0,
+            "status": "Confirmed duplicate"
+        },
+        {
+            "paper1": "P0004",
+            "paper2": "O0004",
+            "similarity": 100.0,
+            "status": "Confirmed duplicate"
+        },
+        {
+            "paper1": "P0005",
+            "paper2": "O0005",
+            "similarity": 100.0,
+            "status": "Confirmed duplicate"
+        }
+    ],
+    "pending_review": [],
+    "review_decisions": []
+}

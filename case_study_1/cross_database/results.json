@@ -1,0 +1,16 @@
+{
+    "sources": [
+        "PubMed",
+        "OpenAlex"
+    ],
+    "total_records": 15,
+    "known_duplicate_pairs": 5,
+    "true_positives": 5,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "duplicates_removed": 5,
+    "unique_records": 10,
+    "limitation": "OpenAlex records were retrieved using PubMed IDs; ground truth is based on known retrieval links."
+}
