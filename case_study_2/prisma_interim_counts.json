@@ -1,0 +1,30 @@
+{
+  "status": "interim full-text assessment; three reports not retrieved",
+  "identified_pubmed": 10,
+  "identified_simulated_scopus_records": 5,
+  "identified_total": 15,
+  "duplicates_removed": 5,
+  "unique_records_screened_title_abstract": 10,
+  "reviewer1_include": 8,
+  "reviewer1_exclude": 2,
+  "reviewer2_include": 9,
+  "reviewer2_exclude": 1,
+  "title_abstract_agreement": 9,
+  "title_abstract_agreement_percent": 90,
+  "cohens_kappa": 0.615,
+  "agreed_title_abstract_exclusions": 1,
+  "records_moved_to_full_text": 9,
+  "reports_not_retrieved": 3,
+  "full_text_reports_assessed": 6,
+  "full_text_exclusions": 1,
+  "full_text_excluded_ids": ["P0010"],
+  "provisionally_eligible_full_texts": 5,
+  "final_studies_included": null,
+  "notes": [
+    "The five Scopus-like records were simulated from PubMed metadata in the provided duplicate-detection case study.",
+    "Original independent title/abstract reviewer decisions are preserved; P0010 was a disagreement.",
+    "P0010 full text was assessed against the pilot rule and provisionally excluded because machine learning identified associated molecular features rather than evaluating a clinical detection, diagnosis, prediction, or monitoring model.",
+    "P0004, P0005, and P0009 could not be retrieved as full text. Their abstracts suggest possible eligibility, but they remain pending full-text assessment.",
+    "Five accessible full texts provisionally meet the pilot rule. The final included-study count cannot be set until the three missing full texts are assessed."
+  ]
+}

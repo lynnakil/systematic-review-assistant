@@ -1,0 +1,10 @@
+record_id,full_text_access,full_text_status,full_text_decision,reason
+P0001,Yes,Assessed,Include,Original clinical registry study that develops and evaluates deep learning for cancer case finding from pathology reports.
+P0002,Yes,Assessed,Include,Original patient-sample study using machine learning to develop diagnostic models for lung cancer.
+P0003,Yes,Assessed,Include,Original two-center patient cohort study using machine learning to predict postoperative adverse outcomes in rectal cancer.
+P0004,No,Paper not retrieved,Pending; abstract suggests include,Title and available abstract describe machine-learning prediction of radiation-related xerostomia in cancer patients; full methods and eligibility could not be checked.
+P0005,No,Paper not retrieved,Pending; abstract suggests include,Available abstract describes a prospective real-life evaluation of deep-learning detection tools in 650 patients; full methods and eligibility could not be checked.
+P0007,Yes,Assessed,Include,Original clinical pathology-report study developing and externally validating NLP for melanoma detection and service monitoring.
+P0008,Yes,Assessed,Include,Original patient-sample study using machine learning to build a predictive diagnostic model for endometrial cancer.
+P0009,No,Paper not retrieved,Pending; abstract suggests include,Available abstract describes machine-learning analysis of stool VOCs from 46 IBD patients to detect colorectal dysplasia; full methods and eligibility could not be checked.
+P0010,Yes,Assessed,Exclude,Full text applies machine learning to identify cancer-associated genes and microbes and study correlations; it does not evaluate a clinical detection, diagnosis, prediction, or monitoring model under the pilot rule.

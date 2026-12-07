@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the versioned release once it is published."
+title: "Systematic Review Assistant"
+version: 0.2.0
+authors:
+  - family-names: Akil
+    given-names: Lynn
+  - family-names: "El Zaghir"
+    given-names: Angelina
+  - family-names: "El Bizri"
+    given-names: Ghida
+repository-code: "https://github.com/lynnakil/systematic-review-assistant"
+license: MIT
+type: software
