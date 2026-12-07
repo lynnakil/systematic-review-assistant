@@ -8,6 +8,7 @@ from review_assistant.gui.agreement_tab import AgreementTab
 from review_assistant.gui.duplicates_tab import DuplicatesTab
 from review_assistant.gui.export_tab import ExportTab
 from review_assistant.gui.import_tab import ImportTab
+from review_assistant.gui.prisma_tab import PrismaTab
 
 TAB_NAMES = ["Import", "Duplicates", "Agreement", "PRISMA", "Export"]
 
@@ -23,7 +24,8 @@ class SessionState:
     duplicates_removed: int = 0                
     review_decisions: list[dict] = field(default_factory=list)  
     screening_decisions: pd.DataFrame | None = None  
-    agreement: dict | None = None                   
+    agreement: dict | None = None                    
+    prisma_counts: dict | None = None                
 
 
 class App(ctk.CTk):
@@ -44,9 +46,8 @@ class App(ctk.CTk):
         self.import_tab = ImportTab(self.tabs.tab("Import"), self.session)
         self.duplicates_tab = DuplicatesTab(self.tabs.tab("Duplicates"), self.session)
         self.agreement_tab = AgreementTab(self.tabs.tab("Agreement"), self.session)
+        self.prisma_tab = PrismaTab(self.tabs.tab("PRISMA"), self.session)
         self.export_tab = ExportTab(self.tabs.tab("Export"), self.session)
-        for name in ["PRISMA"]:
-            ctk.CTkLabel(self.tabs.tab(name), text=f"{name} tab: coming soon").pack(pady=40)
 
         self.lift()
         self.attributes("-topmost", True)
@@ -56,6 +57,8 @@ class App(ctk.CTk):
         """Refresh a tab's summary when the user opens it."""
         if self.tabs.get() == "Export":
             self.export_tab.refresh()
+        elif self.tabs.get() == "PRISMA":
+            self.prisma_tab.on_open()
 
 
 def main() -> None:

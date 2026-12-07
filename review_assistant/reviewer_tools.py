@@ -153,11 +153,15 @@ def validate_prisma_counts(counts: dict) -> dict:
     return result
 
 
-def draw_prisma_diagram(counts: dict, filepath: str | Path) -> Path:
-    """Render a PRISMA-style flow diagram to PNG or PDF using matplotlib."""
+def make_prisma_figure(counts: dict, figsize: tuple[float, float] = (8, 7)):
+    """Build the PRISMA-style flow diagram and return it as a matplotlib Figure.
+
+    The GUI shows this figure inside the app (FigureCanvasTkAgg); it does not
+    open a separate window.
+    """
     values = validate_prisma_counts(counts)
     try:
-        import matplotlib.pyplot as plt
+        from matplotlib.figure import Figure
         from matplotlib.patches import FancyBboxPatch
     except ImportError as exc:
         raise ImportError("Install matplotlib to render the PRISMA figure") from exc
@@ -169,7 +173,8 @@ def draw_prisma_diagram(counts: dict, filepath: str | Path) -> Path:
         ("Eligibility", f"Reports not retrieved: {values['reports_not_retrieved']}\nReports assessed: {values['reports_assessed']}\nFull-text reports excluded: {values['full_text_excluded']}"),
         ("Included", f"Studies included in review: {values['studies_included']}"),
     ]
-    fig, ax = plt.subplots(figsize=(10, 8))
+    fig = Figure(figsize=figsize)
+    ax = fig.add_subplot()
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 10)
     ax.axis("off")
@@ -186,8 +191,13 @@ def draw_prisma_diagram(counts: dict, filepath: str | Path) -> Path:
                         arrowprops={"arrowstyle": "->", "color": "#667085", "lw": 1.4})
     fig.suptitle("PRISMA 2020 flow of records", fontsize=15, weight="bold")
     fig.tight_layout()
+    return fig
+
+
+def draw_prisma_diagram(counts: dict, filepath: str | Path) -> Path:
+    """Render a PRISMA-style flow diagram to PNG or PDF using matplotlib."""
+    fig = make_prisma_figure(counts, figsize=(10, 8))
     path = Path(filepath)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=200, bbox_inches="tight")
-    plt.close(fig)
     return path
