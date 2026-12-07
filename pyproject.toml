@@ -4,12 +4,24 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "systematic-review-assistant"
-version = "0.1.0"
-description = "Research paper importing and duplicate detection"
+version = "0.2.0"
+description = "Desktop tools for systematic review screening and reproducible reporting"
+readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.10"
+authors = [{name = "Topic 7 systematic review assistant team"}]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
 dependencies = [
     "pandas>=2.0",
-    "rapidfuzz>=3.0"
+    "rapidfuzz>=3.0",
+    "openpyxl>=3.1",
+    "matplotlib>=3.8",
+    "customtkinter>=5.2"
 ]
 
 [project.optional-dependencies]
@@ -17,6 +29,10 @@ dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0"
 ]
+
+[project.urls]
+Repository = "https://github.com/lynnakil/systematic-review-assistant"
+Issues = "https://github.com/lynnakil/systematic-review-assistant/issues"
 
 [tool.setuptools.packages.find]
 include = ["review_assistant*"]
