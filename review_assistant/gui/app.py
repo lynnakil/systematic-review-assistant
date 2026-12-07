@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 import customtkinter as ctk
 import pandas as pd
 
+from review_assistant.gui.agreement_tab import AgreementTab
 from review_assistant.gui.duplicates_tab import DuplicatesTab
 from review_assistant.gui.export_tab import ExportTab
 from review_assistant.gui.import_tab import ImportTab
@@ -15,12 +16,14 @@ TAB_NAMES = ["Import", "Duplicates", "Agreement", "PRISMA", "Export"]
 class SessionState:
     """Data shared by all tabs during one session."""
 
-    papers: pd.DataFrame | None = None        # all imported records
-    matches: pd.DataFrame | None = None       # duplicate pairs found
-    clean_papers: pd.DataFrame | None = None  # records after removing duplicates
+    papers: pd.DataFrame | None = None        
+    matches: pd.DataFrame | None = None       
+    clean_papers: pd.DataFrame | None = None  
     files_loaded: list[str] = field(default_factory=list)
-    duplicates_removed: int = 0                # sure duplicates removed automatically
-    review_decisions: list[dict] = field(default_factory=list)  # user's same/different choices
+    duplicates_removed: int = 0                
+    review_decisions: list[dict] = field(default_factory=list)  
+    screening_decisions: pd.DataFrame | None = None  
+    agreement: dict | None = None                   
 
 
 class App(ctk.CTk):
@@ -38,14 +41,13 @@ class App(ctk.CTk):
         for name in TAB_NAMES:
             self.tabs.add(name)
 
-        # Each tab gets its own class; the others are placeholders for now
         self.import_tab = ImportTab(self.tabs.tab("Import"), self.session)
         self.duplicates_tab = DuplicatesTab(self.tabs.tab("Duplicates"), self.session)
+        self.agreement_tab = AgreementTab(self.tabs.tab("Agreement"), self.session)
         self.export_tab = ExportTab(self.tabs.tab("Export"), self.session)
-        for name in ["Agreement", "PRISMA"]:
+        for name in ["PRISMA"]:
             ctk.CTkLabel(self.tabs.tab(name), text=f"{name} tab: coming soon").pack(pady=40)
 
-        # Bring the window to the front on macOS
         self.lift()
         self.attributes("-topmost", True)
         self.after(500, lambda: self.attributes("-topmost", False))
