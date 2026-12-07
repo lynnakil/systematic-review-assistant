@@ -1,67 +1,126 @@
 # Systematic Review Assistant
 
-Python package and desktop workflow for importing publications, finding duplicate records, recording independent screening decisions, calculating two-reviewer agreement, and producing reproducible session reports.
+Systematic Review Assistant is a desktop application that takes care of the repetitive groundwork of a systematic review. It merges search results from PubMed, Scopus and Web of Science, removes duplicate records, measures how well two screeners agree, and produces a PRISMA 2020 flow diagram. It runs entirely offline, so no data ever leaves your computer, and it requires no programming.
 
-## Install
+![Duplicates tab](docs/screenshots/02_duplicates.png)
 
-Python 3.10 or later is required. Install from a local checkout:
+## What it does
+
+- **Imports** exports from PubMed (`.nbib`), Scopus (`.csv`) and Web of Science (`.txt`) into a single table.
+- **Finds duplicates** across databases. Exact matches are removed automatically, and uncertain pairs are shown side by side so you can decide.
+- **Measures reviewer agreement** with Cohen's kappa and lists the papers two screeners disagreed on.
+- **Draws the PRISMA 2020 diagram**, filling in most of the counts from your session.
+- **Exports** the final paper list and a complete session report, so every result can be traced and reproduced.
+
+## Installation
+
+You need Python 3.10 or later with Tkinter, which is included in the standard python.org and Anaconda installers.
 
 ```bash
-python -m pip install .
+pip install git+https://github.com/lynnakil/systematic-review-assistant.git
 ```
 
-For development and PRISMA figure rendering:
+If you want to work on the code itself:
 
 ```bash
-python -m pip install ".[dev]"
+git clone https://github.com/lynnakil/systematic-review-assistant.git
+cd systematic-review-assistant
+pip install -e ".[dev]"
 ```
 
-## Member 2 reviewer workflow
+## Using the app
+
+Start the application with:
+
+```bash
+python -m review_assistant
+```
+
+The window is organised in five tabs that follow the order of a review:
+
+| Tab | What happens there |
+|---|---|
+| **Import** | Load one or more database exports. Files that are empty or in the wrong format are rejected with a clear message. |
+| **Duplicates** | Run the duplicate search. Certain duplicates are removed for you, and each uncertain pair is shown for a *Same* or *Different* decision. |
+| **Agreement** | Create a screening sheet for two reviewers, then load their completed forms to see Cohen's kappa and their disagreements. |
+| **PRISMA** | Review the counts, add the full-text figures, and draw the diagram. It can be saved as PNG or PDF. |
+| **Export** | Save the deduplicated paper list (CSV) and the session report (JSON). |
+
+| Import | Agreement | PRISMA |
+|---|---|---|
+| ![Import tab](docs/screenshots/01_import.png) | ![Agreement tab](docs/screenshots/03_agreement.png) | ![PRISMA tab](docs/screenshots/04_prisma.png) |
+
+## Using it from Python
+
+Every step is also available as a Python function. The example below uses the sample files included in this repository. For the agreement step, replace `reviewer_1.xlsx` and `reviewer_2.xlsx` with two completed screening forms.
 
 ```python
-from review_assistant.reviewer_tools import (
-    make_reviewer_sheets, calculate_agreement, save_settings,
-    load_settings, run_metadata, draw_prisma_diagram,
-)
 import pandas as pd
 
-make_reviewer_sheets(papers, "reviewer_sheets.xlsx")
-# After both reviewers have independently filled their workbook sheets,
-# combine the decisions into a table with record_id, reviewer_1, reviewer_2.
-decisions = pd.read_csv("combined_reviewer_decisions.csv")
+from review_assistant.importers import import_pubmed, import_scopus
+from review_assistant.record_ids import assign_unique_ids
+from review_assistant.duplicates import detect_duplicates, remove_confirmed_duplicates
+from review_assistant.exports import export_clean_csv
+from review_assistant.screening_forms import read_reviewer_decisions, combine_reviewers
+from review_assistant.reviewer_tools import calculate_agreement, draw_prisma_diagram
+from review_assistant.prisma_counts import complete_prisma_counts
+
+papers = assign_unique_ids(pd.concat(
+    [import_pubmed("real_pubmed.nbib"), import_scopus("simulated_scopus.csv")],
+    ignore_index=True))
+matches = detect_duplicates(papers)
+clean, removed = remove_confirmed_duplicates(papers, matches)
+export_clean_csv(clean, "clean_papers.csv")
+
+decisions = combine_reviewers(read_reviewer_decisions("reviewer_1.xlsx"),
+                              read_reviewer_decisions("reviewer_2.xlsx"))
 agreement = calculate_agreement(decisions)
-print(agreement)
+print(round(agreement["cohens_kappa"], 2))
 
-settings = {"fuzzy_threshold": 80, "random_seed": 2026}
-save_settings(settings, "session_settings.json")
-settings = load_settings("session_settings.json")
-metadata = run_metadata("0.2.0", settings, ["pubmed.nbib", "scopus.csv"])
-
-counts = {
-    "identified": 100, "duplicates_removed": 20, "screened": 80,
-    "records_excluded": 50, "reports_sought": 30,
-    "reports_not_retrieved": 2, "reports_assessed": 28,
-    "full_text_excluded": 18, "studies_included": 10,
-}
-draw_prisma_diagram(counts, "prisma_flow.png")
+counts = complete_prisma_counts(identified=len(papers), duplicates_removed=removed,
+                                records_excluded=1, reports_not_retrieved=3,
+                                full_text_excluded=1)
+draw_prisma_diagram(counts, "prisma.png")
 ```
 
-The Excel workbook contains separate `Reviewer 1` and `Reviewer 2` worksheets, each with a blank decision column and notes field. Each reviewer should screen independently. Decisions must be `include` or `exclude`; combine the two columns by `record_id` to calculate agreement, resolve disagreements afterward, and preserve the original decisions in the session export.
+With the sample files, this imports 15 records, removes 5 duplicates and leaves 10 papers for screening.
 
-## Reproducible run
+## Reproducibility
 
-Save the exact settings and seed with `save_settings`; reload them with `load_settings`; add `run_metadata(...)` to the JSON session report. Keep copies of the source exports and record the package version. A seed supports deterministic randomized steps, but does not make changing database results or human decisions reproducible.
+Your settings, including the random seed (2026 by default), are stored in `~/.systematic_review_assistant/settings.json` and reloaded every time the app starts. The session report records the files that were loaded, the settings, every count, all duplicate pairs and decisions, the reviewer agreement, the PRISMA counts, and the exact Python and package versions used. The data and outputs behind both case studies are in `case_study_1/` and `case_study_2/`.
+
+## Sample data
+
+- `real_pubmed.nbib` contains 10 real PubMed records.
+- `simulated_scopus.csv` contains 5 Scopus-style copies of those records, created to test duplicate detection.
+- `pubmed_sample.nbib`, `scopus_sample.csv` and `wos_sample.txt` are very small made-up files for trying each importer.
 
 ## Tests
 
 ```bash
-python -m pytest
+python -m pytest tests
 ```
 
-## Project status
+The test suite also runs automatically on Windows and Linux for every push to the repository.
 
-The repository is public and the local package metadata is prepared for version `0.2.0`. A release and DOI require an authorized project maintainer to publish the GitHub release and connect the repository to Zenodo. No release or DOI is claimed by this package.
+## Project structure
+
+```
+review_assistant/              core functions, independent of the interface
+review_assistant/gui/          the desktop application, one file per tab
+tests/                         automated tests
+case_study_1/, case_study_2/   data and results used in the paper
+paper/                         manuscript drafts
+```
+
+## Citation
+
+Citation details are in `CITATION.cff`. A DOI will be added with the first archived release.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Released under the MIT License. See `LICENSE`.
+
+## Authors
+
+Lynn Akil, Angelina El Zaghir and Ghida El Bizri, Lebanese American University.
