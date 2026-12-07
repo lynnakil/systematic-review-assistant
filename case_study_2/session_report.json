@@ -1,0 +1,147 @@
+{
+    "files_loaded": [
+        "real_pubmed.nbib",
+        "simulated_scopus.csv"
+    ],
+    "settings": {
+        "random_seed": 2026,
+        "title_similarity_review": 80,
+        "title_similarity_likely": 95
+    },
+    "counts": {
+        "imported": 15,
+        "removed_automatically": 5,
+        "pairs_decided_by_user": 0,
+        "removed_by_user": 0,
+        "papers_left": 10
+    },
+    "duplicate_matches": [
+        {
+            "paper1": "R000001",
+            "paper2": "R000011",
+            "similarity": 100.0,
+            "status": "Confirmed duplicate"
+        },
+        {
+            "paper1": "R000002",
+            "paper2": "R000012",
+            "similarity": 100.0,
+            "status": "Confirmed duplicate"
+        },
+        {
+            "paper1": "R000003",
+            "paper2": "R000013",
+            "similarity": 100.0,
+            "status": "Confirmed duplicate"
+        },
+        {
+            "paper1": "R000004",
+            "paper2": "R000014",
+            "similarity": 100.0,
+            "status": "Confirmed duplicate"
+        },
+        {
+            "paper1": "R000005",
+            "paper2": "R000015",
+            "similarity": 100.0,
+            "status": "Confirmed duplicate"
+        }
+    ],
+    "pending_review": [],
+    "review_decisions": [],
+    "run_information": {
+        "package_version": "0.2.0",
+        "python_version": "3.12.16",
+        "platform": "macOS-15.0.1-arm64-arm-64bit",
+        "dependency_versions": {
+            "pandas": "3.1.1",
+            "rapidfuzz": "3.14.6",
+            "openpyxl": "3.1.5",
+            "matplotlib": "3.11.2"
+        },
+        "random_seed": 2026,
+        "settings": {
+            "random_seed": 2026,
+            "title_similarity_review": 80,
+            "title_similarity_likely": 95
+        },
+        "input_files": [
+            "real_pubmed.nbib",
+            "simulated_scopus.csv"
+        ],
+        "recorded_at_utc": "2026-12-07T11:32:53.872126+00:00"
+    },
+    "reviewer_agreement": {
+        "records": 10,
+        "observed_agreement": 0.9,
+        "percent_agreement": 90.0,
+        "expected_agreement": 0.7400000000000001,
+        "cohens_kappa": 0.6154,
+        "disagreement_record_ids": [
+            "P0010"
+        ]
+    },
+    "screening_decisions": [
+        {
+            "record_id": "P0001",
+            "reviewer_1": "include",
+            "reviewer_2": "include"
+        },
+        {
+            "record_id": "P0002",
+            "reviewer_1": "include",
+            "reviewer_2": "include"
+        },
+        {
+            "record_id": "P0003",
+            "reviewer_1": "include",
+            "reviewer_2": "include"
+        },
+        {
+            "record_id": "P0004",
+            "reviewer_1": "include",
+            "reviewer_2": "include"
+        },
+        {
+            "record_id": "P0005",
+            "reviewer_1": "include",
+            "reviewer_2": "include"
+        },
+        {
+            "record_id": "P0006",
+            "reviewer_1": "exclude",
+            "reviewer_2": "exclude"
+        },
+        {
+            "record_id": "P0007",
+            "reviewer_1": "include",
+            "reviewer_2": "include"
+        },
+        {
+            "record_id": "P0008",
+            "reviewer_1": "include",
+            "reviewer_2": "include"
+        },
+        {
+            "record_id": "P0009",
+            "reviewer_1": "include",
+            "reviewer_2": "include"
+        },
+        {
+            "record_id": "P0010",
+            "reviewer_1": "exclude",
+            "reviewer_2": "include"
+        }
+    ],
+    "prisma_counts": {
+        "identified": 15,
+        "duplicates_removed": 5,
+        "screened": 10,
+        "records_excluded": 1,
+        "reports_sought": 9,
+        "reports_not_retrieved": 3,
+        "reports_assessed": 6,
+        "full_text_excluded": 1,
+        "studies_included": 5
+    }
+}

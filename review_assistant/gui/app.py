@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 import customtkinter as ctk
 import pandas as pd
 
+from review_assistant.app_settings import load_app_settings
 from review_assistant.gui.agreement_tab import AgreementTab
 from review_assistant.gui.duplicates_tab import DuplicatesTab
 from review_assistant.gui.export_tab import ExportTab
@@ -26,6 +27,7 @@ class SessionState:
     screening_decisions: pd.DataFrame | None = None  
     agreement: dict | None = None                    
     prisma_counts: dict | None = None                
+    settings: dict = field(default_factory=dict)     
 
 
 class App(ctk.CTk):
@@ -35,7 +37,7 @@ class App(ctk.CTk):
         super().__init__()
         self.title("Systematic Review Assistant")
         self.geometry("1000x650")
-        self.session = SessionState()
+        self.session = SessionState(settings=load_app_settings()) 
 
         self.tabs = ctk.CTkTabview(self, command=self.on_tab_change)
         self.tabs.pack(fill="both", expand=True, padx=12, pady=12)

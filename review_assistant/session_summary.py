@@ -23,3 +23,25 @@ def summarize_session(
         "removed_by_user": removed_by_user,
         "papers_left": len(clean_papers),
     }
+
+
+def report_extras(
+    agreement: dict | None,
+    screening_decisions: pd.DataFrame | None,
+    prisma_counts: dict | None,
+    run_info: dict,
+) -> dict:
+    """Extra sections for the session report: agreement, PRISMA and software details."""
+    extras: dict = {"run_information": run_info}
+    if agreement is not None:
+        kappa = agreement["cohens_kappa"]
+        extras["reviewer_agreement"] = {
+            **agreement,
+            "cohens_kappa": None if pd.isna(kappa) else round(float(kappa), 4),
+        }
+    if screening_decisions is not None:
+        extras["screening_decisions"] = screening_decisions[
+            ["record_id", "reviewer_1", "reviewer_2"]].to_dict(orient="records")
+    if prisma_counts is not None:
+        extras["prisma_counts"] = prisma_counts
+    return extras

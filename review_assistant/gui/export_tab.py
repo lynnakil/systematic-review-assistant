@@ -1,4 +1,5 @@
 """Export tab: save the clean paper list and the session report."""
+from importlib import metadata
 from pathlib import Path
 from tkinter import filedialog, messagebox
 
@@ -6,7 +7,16 @@ import customtkinter as ctk
 
 from review_assistant.exports import export_clean_csv, export_session_json
 from review_assistant.review_queue import pairs_needing_review
-from review_assistant.session_summary import summarize_session
+from review_assistant.reviewer_tools import run_metadata
+from review_assistant.session_summary import report_extras, summarize_session
+
+
+def package_version() -> str:
+    """Installed version of our package, e.g. '0.2.0'."""
+    try:
+        return metadata.version("systematic-review-assistant")
+    except metadata.PackageNotFoundError:
+        return "unknown"
 
 
 class ExportTab:
@@ -83,15 +93,20 @@ class ExportTab:
 
         decided = {(d["paper1"], d["paper2"]) for d in self.session.review_decisions}
         pending = pairs_needing_review(self.session.matches, self.session.clean_papers, decided)
+        file_names = [Path(f).name for f in self.session.files_loaded]  # no personal folder paths
+        run_info = run_metadata(package_version(), self.session.settings, file_names)
+        extras = report_extras(self.session.agreement, self.session.screening_decisions,
+                               self.session.prisma_counts, run_info)
         try:
             export_session_json(
                 filepath=path,
-                files_loaded=self.session.files_loaded,
-                settings={"fuzzy_threshold": 80},
+                files_loaded=file_names,
+                settings=self.session.settings,
                 counts=self.counts(),
                 duplicate_matches=self.session.matches,
                 pending_review=pending.to_dict(orient="records"),
                 review_decisions=self.session.review_decisions,
+                extra=extras,
             )
         except OSError as error:
             messagebox.showerror("Could not save file", str(error))

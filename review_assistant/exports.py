@@ -14,9 +14,14 @@ def export_session_json(
     counts,
     duplicate_matches,
     pending_review,
-    review_decisions
+    review_decisions,
+    extra=None
 ):
-    """Export session information to JSON."""
+    """Export session information to JSON.
+
+    ``extra`` is an optional dict of more report sections (e.g. reviewer
+    agreement, PRISMA counts, software versions) added to the report.
+    """
 
     report = {
         "files_loaded": files_loaded,
@@ -30,6 +35,7 @@ def export_session_json(
         "pending_review": pending_review,
         "review_decisions": review_decisions
     }
+    report.update(extra or {})
 
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=4, default=str)
