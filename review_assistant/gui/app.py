@@ -28,6 +28,9 @@ class SessionState:
     agreement: dict | None = None                    
     prisma_counts: dict | None = None                
     settings: dict = field(default_factory=dict)     
+    file_sources: dict[str, str] = field(default_factory=dict)   
+    screening_files: dict[int, str] = field(default_factory=dict)  
+    prisma_inputs: dict | None = None               
 
 
 class App(ctk.CTk):
@@ -37,7 +40,7 @@ class App(ctk.CTk):
         super().__init__()
         self.title("Systematic Review Assistant")
         self.geometry("1000x650")
-        self.session = SessionState(settings=load_app_settings()) 
+        self.session = SessionState(settings=load_app_settings())  
 
         self.tabs = ctk.CTkTabview(self, command=self.on_tab_change)
         self.tabs.pack(fill="both", expand=True, padx=12, pady=12)

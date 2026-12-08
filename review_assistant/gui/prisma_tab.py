@@ -25,7 +25,6 @@ class PrismaTab:
         self.canvas: FigureCanvasTkAgg | None = None
         self.entries: dict[str, ctk.CTkEntry] = {}
 
-        # --- Left: the numbers ---
         left = ctk.CTkFrame(parent, width=330)
         left.pack(side="left", fill="y", padx=(10, 5), pady=10)
         ctk.CTkLabel(left, text="PRISMA numbers", font=ctk.CTkFont(size=15, weight="bold")
@@ -46,7 +45,6 @@ class PrismaTab:
         ctk.CTkButton(left, text="Draw diagram", command=self.draw).pack(fill="x", padx=12, pady=4)
         ctk.CTkButton(left, text="Save diagram (PNG / PDF)", command=self.save).pack(fill="x", padx=12, pady=4)
 
-        # --- Right: the diagram ---
         self.right = ctk.CTkFrame(parent)
         self.right.pack(side="left", fill="both", expand=True, padx=(5, 10), pady=10)
         self.placeholder = ctk.CTkLabel(self.right, text="Click Draw diagram to see the PRISMA flow here.",
@@ -75,6 +73,7 @@ class PrismaTab:
                 messagebox.showerror("Check the numbers", f"'{label}' must be a whole number (0 or more).")
                 return None
             numbers[key] = int(text)
+        self.session.prisma_inputs = numbers
         counts = complete_prisma_counts(**numbers)
         try:
             return validate_prisma_counts(counts)

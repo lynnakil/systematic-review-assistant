@@ -4,12 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "systematic-review-assistant"
-version = "0.2.0"
-description = "Desktop tools for systematic review screening and reproducible reporting"
+version = "1.0.0"
+description = "Offline desktop app for systematic reviews: import, deduplication, reviewer agreement and PRISMA diagrams"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
-authors = [{name = "Topic 7 systematic review assistant team"}]
+authors = [
+    {name = "Lynn Akil"},
+    {name = "Angelina El Zaghir"},
+    {name = "Ghida El Bizri"},
+]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
@@ -29,6 +33,9 @@ dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0"
 ]
+
+[project.scripts]
+systematic-review-assistant = "review_assistant.gui.app:main"
 
 [project.urls]
 Repository = "https://github.com/lynnakil/systematic-review-assistant"

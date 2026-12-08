@@ -24,6 +24,7 @@ class ImportTab:
     def __init__(self, parent: ctk.CTkFrame, session) -> None:
         self.session = session
         self.loaded: dict[str, pd.DataFrame] = {}  
+        self.sources: dict[str, str] = {}          
         bar = ctk.CTkFrame(parent, fg_color="transparent")
         bar.pack(fill="x", padx=10, pady=(10, 5))
         for source in IMPORTERS:
@@ -51,20 +52,21 @@ class ImportTab:
         importer, filetypes = IMPORTERS[source]
         path = filedialog.askopenfilename(title=f"Choose a {source} export",
                                           filetypes=filetypes + [("All files", "*.*")])
-        if not path:  
+        if not path: 
             return
 
         try:
             records = check_records(importer(path), source)
-        except InvalidFileError as problem:  # file read, but no usable records
+        except InvalidFileError as problem:  
             messagebox.showerror("Wrong file?", f"{Path(path).name}\n\n{problem}")
             return
-        except Exception as error:  # file could not be read at all
+        except Exception as error:  
             messagebox.showerror("Could not read file",
                                  f"This file could not be read as a {source} export.\n\nDetails: {error}")
             return
 
         self.loaded[path] = records
+        self.sources[path] = source
         self.update_session()
 
     def update_session(self) -> None:
@@ -72,7 +74,7 @@ class ImportTab:
         papers = assign_unique_ids(pd.concat(self.loaded.values(), ignore_index=True))
         self.session.papers = papers
         self.session.files_loaded = list(self.loaded)
-        # New data means old duplicate results are out of date
+        self.session.file_sources = dict(self.sources)
         self.session.matches = None
         self.session.clean_papers = None
         self.show(papers)
@@ -91,6 +93,8 @@ class ImportTab:
     def clear(self) -> None:
         """Remove all loaded files."""
         self.loaded.clear()
+        self.sources.clear()
+        self.session.file_sources = {}
         self.session.papers = None
         self.session.files_loaded = []
         self.session.matches = None

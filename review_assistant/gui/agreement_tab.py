@@ -19,7 +19,7 @@ class AgreementTab:
 
     def __init__(self, parent: ctk.CTkFrame, session) -> None:
         self.session = session
-        self.forms = {1: None, 2: None}  
+        self.forms = {1: None, 2: None}   
         self.form_labels = {}
 
         step1 = ctk.CTkFrame(parent, fg_color="transparent")
@@ -86,6 +86,7 @@ class AgreementTab:
         except Exception as error:
             messagebox.showerror("Could not read form", f"{Path(path).name}\n\n{error}")
             return
+        self.session.screening_files[reviewer] = path
         count = len(self.forms[reviewer])
         self.form_labels[reviewer].configure(text=f"{Path(path).name} ({count} papers)", text_color="gray85")
         if self.forms[1] is not None and self.forms[2] is not None:

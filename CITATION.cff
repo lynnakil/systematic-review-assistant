@@ -1,14 +1,24 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the versioned release once it is published."
+message: "If you use this software, please cite it using the metadata below."
 title: "Systematic Review Assistant"
-version: 0.2.0
+abstract: "An offline desktop application that imports PubMed, Scopus and Web of Science exports, removes duplicate records, measures two-reviewer agreement with Cohen's kappa, and produces PRISMA 2020 flow diagrams."
+version: 1.0.0
+date-released: 2026-12-08
 authors:
   - family-names: Akil
     given-names: Lynn
+    affiliation: "Lebanese American University"
   - family-names: "El Zaghir"
     given-names: Angelina
+    affiliation: "Lebanese American University"
   - family-names: "El Bizri"
     given-names: Ghida
+    affiliation: "Lebanese American University"
 repository-code: "https://github.com/lynnakil/systematic-review-assistant"
 license: MIT
 type: software
+keywords:
+  - systematic review
+  - deduplication
+  - Cohen's kappa
+  - PRISMA

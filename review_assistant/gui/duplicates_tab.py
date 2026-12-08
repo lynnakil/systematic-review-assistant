@@ -34,7 +34,6 @@ class DuplicatesTab:
         self.decided: set[tuple[str, str]] = set()
         self.current_pair: tuple[str, str] | None = None
 
-        # --- Top: button, progress bar, status ---
         bar = ctk.CTkFrame(parent, fg_color="transparent")
         bar.pack(fill="x", padx=10, pady=(10, 5))
         self.find_button = ctk.CTkButton(bar, text="Find duplicates", command=self.start_search)
@@ -46,7 +45,6 @@ class DuplicatesTab:
                                    anchor="w", justify="left")
         self.status.pack(fill="x", padx=15, pady=5)
 
-        # --- Middle: the two papers side by side ---
         self.pair_label = ctk.CTkLabel(parent, text="", font=ctk.CTkFont(weight="bold"), anchor="w")
         self.pair_label.pack(fill="x", padx=15, pady=(10, 0))
         cards = ctk.CTkFrame(parent, fg_color="transparent")
@@ -56,7 +54,6 @@ class DuplicatesTab:
         self.left_card.pack(side="left", fill="both", expand=True, padx=5)
         self.right_card.pack(side="left", fill="both", expand=True, padx=5)
 
-        # --- Bottom: decision buttons ---
         buttons = ctk.CTkFrame(parent, fg_color="transparent")
         buttons.pack(fill="x", padx=10, pady=(0, 10))
         self.same_button = ctk.CTkButton(buttons, text="Same paper (remove right)",
@@ -67,7 +64,6 @@ class DuplicatesTab:
         self.different_button.pack(side="left", padx=5)
         self.set_review_buttons(False)
 
-    # ---------- Step 1: run detection in a background thread ----------
     def start_search(self) -> None:
         """Start duplicate detection without freezing the window."""
         if self.session.papers is None:
@@ -122,7 +118,6 @@ class DuplicatesTab:
         self.decided = set()
         self.show_next_pair()
 
-    # ---------- Step 2: review uncertain pairs one by one ----------
     def show_next_pair(self) -> None:
         """Show the next pair that needs a decision, or a summary if none are left."""
         pending = pairs_needing_review(self.session.matches, self.session.clean_papers, self.decided)
@@ -153,7 +148,7 @@ class DuplicatesTab:
         """Apply the user's decision with Member 1's function, then move on."""
         if self.current_pair is None:
             return
-        if self.session.matches is None:  # files changed in the Import tab since the search
+        if self.session.matches is None: 
             messagebox.showinfo("Files changed", "The loaded files changed. Click Find duplicates again.")
             self.current_pair = None
             self.clear_cards()
@@ -170,7 +165,6 @@ class DuplicatesTab:
             {"paper1": paper1, "paper2": paper2, "decision": decision})
         self.show_next_pair()
 
-    # ---------- Small helpers ----------
     def fill_card(self, card: ctk.CTkTextbox, record_id: str) -> None:
         """Write one paper's details into a text box."""
         paper = self.session.papers.set_index("record_id").loc[record_id]

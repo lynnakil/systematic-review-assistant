@@ -1,0 +1,53 @@
+name: build app
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the app and PyInstaller
+        run: pip install . pyinstaller
+
+      - name: Build Windows app
+        if: runner.os == 'Windows'
+        run: pyinstaller --name SystematicReviewAssistant --windowed --onefile --collect-data customtkinter run_app.py
+
+      - name: Build macOS app
+        if: runner.os == 'macOS'
+        run: |
+          pyinstaller --name SystematicReviewAssistant --windowed --collect-data customtkinter run_app.py
+          cd dist && ditto -c -k --keepParent SystematicReviewAssistant.app SystematicReviewAssistant-macOS.zip
+
+      - name: Keep the build as a download
+        uses: actions/upload-artifact@v4
+        with:
+          name: SystematicReviewAssistant-${{ runner.os }}
+          path: |
+            dist/SystematicReviewAssistant.exe
+            dist/SystematicReviewAssistant-macOS.zip
+          if-no-files-found: ignore
+
+      - name: Attach to the GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/SystematicReviewAssistant.exe
+            dist/SystematicReviewAssistant-macOS.zip

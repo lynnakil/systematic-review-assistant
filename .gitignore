@@ -4,3 +4,7 @@ __pycache__/
 *.egg-info/
 .DS_Store
 .vscode/
+build/
+dist/
+*.spec
+pypi_dist/
