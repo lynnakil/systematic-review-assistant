@@ -87,13 +87,19 @@ With the sample files, this imports 15 records, removes 5 duplicates and leaves 
 
 ## Reproducibility
 
-Your settings, including the random seed (2026 by default), are stored in `~/.systematic_review_assistant/settings.json` and reloaded every time the app starts. The session report records the files that were loaded, the settings, every count, all duplicate pairs and decisions, the reviewer agreement, the PRISMA counts, and the exact Python and package versions used. The data and outputs behind both case studies are in `case_study_1/` and `case_study_2/`.
+Your settings, including the random seed (2026 by default), are stored in `~/.systematic_review_assistant/settings.json` and reloaded every time the app starts. The session report records the files that were loaded, the settings, every count, all duplicate pairs and decisions, the reviewer agreement, the PRISMA counts, and the exact Python and package versions used. The data and outputs behind both case studies are in `case_study_1/` and `case_study_2/`. To recompute the numbers reported in the paper, run:
+
+```bash
+python reproduce_case_studies.py
+```
 
 ## Sample data
 
 - `real_pubmed.nbib` contains 10 real PubMed records.
 - `simulated_scopus.csv` contains 5 Scopus-style copies of those records, created to test duplicate detection.
 - `pubmed_sample.nbib`, `scopus_sample.csv` and `wos_sample.txt` are very small made-up files for trying each importer.
+
+PubMed records are courtesy of the U.S. National Library of Medicine and are shared under the [NLM terms and conditions](https://www.nlm.nih.gov/databases/download/terms_and_conditions.html); their abstracts remain the copyright of the original publishers. OpenAlex records in case study 1 are released under [CC0](https://help.openalex.org/hc/en-us/articles/24396686889751). The simulated and made-up files were created by the authors and are covered by the MIT License.
 
 ## Tests
 
@@ -110,12 +116,13 @@ review_assistant/              core functions, independent of the interface
 review_assistant/gui/          the desktop application, one file per tab
 tests/                         automated tests
 case_study_1/, case_study_2/   data and results used in the paper
-paper/                         manuscript drafts
+user_study/                    usability study data and analysis
+paper/                         SoftwareX manuscript (LaTeX source and PDF)
 ```
 
 ## Citation
 
-Citation details are in `CITATION.cff`. A DOI will be added with the first archived release.
+Archived on Zenodo: [10.5281/zenodo.24985254](https://doi.org/10.5281/zenodo.24985254). Citation details are in `CITATION.cff`.
 
 ## License
 

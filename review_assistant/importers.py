@@ -1,6 +1,10 @@
 
-import pandas as pd
+"""Read PubMed, Scopus and Web of Science exports into one standard table."""
+
 import re
+from pathlib import Path
+
+import pandas as pd
 
 COLUMNS = [
     "record_id", "title", "authors", "year",
@@ -9,7 +13,8 @@ COLUMNS = [
 
 
 
-def import_scopus(filepath):
+def import_scopus(filepath: str | Path) -> pd.DataFrame:
+    """Read a Scopus CSV export and return it with the standard columns."""
     df = pd.read_csv(filepath, dtype=str, encoding="utf-8-sig")
 
     df.columns = df.columns.str.strip()
@@ -39,7 +44,8 @@ def import_scopus(filepath):
     return df[COLUMNS]
 
 
-def import_pubmed(filepath):
+def import_pubmed(filepath: str | Path) -> pd.DataFrame:
+    """Read a PubMed MEDLINE/NBIB text export and return the standard columns."""
     with open(filepath, "r", encoding="utf-8") as file:
         content = file.read()
 
@@ -70,7 +76,7 @@ def import_pubmed(filepath):
             elif line.startswith(" ") and current_field:
                 fields[current_field][-1] += " " + line.strip()
 
-        def get_field(name):
+        def get_field(name: str) -> str:
             return fields.get(name, [""])[0]
 
         doi = ""
@@ -96,7 +102,8 @@ def import_pubmed(filepath):
 
 
 
-def import_wos(filepath):
+def import_wos(filepath: str | Path) -> pd.DataFrame:
+    """Read a Web of Science tab-delimited export and return the standard columns."""
     # Detect optional Web of Science header lines
     with open(filepath, "r", encoding="utf-8-sig") as file:
         lines = file.readlines()

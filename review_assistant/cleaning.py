@@ -1,9 +1,13 @@
 
+"""Normalise titles and identifiers so records can be compared."""
+
 import re
+
 import pandas as pd
 
 
-def clean_title(title):
+def clean_title(title: object) -> str:
+    """Lower-case a title and remove punctuation and extra spaces."""
     if pd.isna(title):
         return ""
 
@@ -14,7 +18,8 @@ def clean_title(title):
 
 
 
-def clean_doi(doi):
+def clean_doi(doi: object) -> str:
+    """Lower-case a DOI and strip URL or 'doi:' prefixes."""
     if pd.isna(doi):
         return ""
 
@@ -32,7 +37,8 @@ def clean_doi(doi):
     return doi.strip()
 
 
-def clean_identifier(value):
+def clean_identifier(value: object) -> str:
+    """Return an identifier such as a PMID as text, or '' if it is missing."""
     if pd.isna(value):
         return ""
 

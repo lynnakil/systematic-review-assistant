@@ -1,22 +1,27 @@
+"""Save the clean record list and the session report."""
+
 import json
+from pathlib import Path
+from typing import Any
+
 import pandas as pd
 
 
-def export_clean_csv(df, filepath):
+def export_clean_csv(df: pd.DataFrame, filepath: str | Path) -> None:
     """Export deduplicated records to CSV."""
     df.to_csv(filepath, index=False)
 
 
 def export_session_json(
-    filepath,
-    files_loaded,
-    settings,
-    counts,
-    duplicate_matches,
-    pending_review,
-    review_decisions,
-    extra=None
-):
+    filepath: str | Path,
+    files_loaded: list[str],
+    settings: dict[str, Any],
+    counts: dict[str, Any],
+    duplicate_matches: pd.DataFrame | list[dict],
+    pending_review: Any,
+    review_decisions: list[dict],
+    extra: dict[str, Any] | None = None,
+) -> None:
     """Export session information to JSON.
 
     ``extra`` is an optional dict of more report sections (e.g. reviewer

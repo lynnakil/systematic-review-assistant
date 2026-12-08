@@ -1,18 +1,27 @@
 
+"""Find, classify and remove duplicate records."""
+
 import pandas as pd
 from rapidfuzz import fuzz
 
 from review_assistant.cleaning import clean_title, clean_doi, clean_identifier
 
 
-def get_first_author(authors):
+def get_first_author(authors: object) -> str:
+    """Return the first author's name in lower case, or '' if missing."""
     if pd.isna(authors) or not str(authors).strip():
         return ""
 
     return str(authors).split(",")[0].strip().lower()
 
 
-def detect_duplicates(df):
+def detect_duplicates(df: pd.DataFrame) -> pd.DataFrame:
+    """Compare every pair of records and return the candidate duplicate pairs.
+
+    Each pair gets a status: 'Confirmed duplicate', 'Identifier conflict -
+    review', 'Likely duplicate' or 'Uncertain'. Pairs that do not match are
+    left out. Returns columns paper1, paper2, similarity and status.
+    """
     matches = []
 
     for i in range(len(df)):
@@ -74,19 +83,25 @@ def detect_duplicates(df):
     )
 
 
-def remove_confirmed_duplicates(df, matches):
+def remove_confirmed_duplicates(
+    df: pd.DataFrame, matches: pd.DataFrame
+) -> tuple[pd.DataFrame, int]:
+    """Keep one record from each group of confirmed duplicates.
+
+    Returns the cleaned table and the number of records removed.
+    """
     confirmed = matches[
         matches["status"] == "Confirmed duplicate"
     ]
 
     parent = {rid: rid for rid in df["record_id"]}
 
-    def find(x):
+    def find(x: str) -> str:
         while parent[x] != x:
             x = parent[x]
         return x
 
-    def union(a, b):
+    def union(a: str, b: str) -> None:
         root_a = find(a)
         root_b = find(b)
 
@@ -115,7 +130,10 @@ def remove_confirmed_duplicates(df, matches):
     return clean_df, removed_count
 
 
-def apply_review_decision(df, paper1_id, paper2_id, decision):
+def apply_review_decision(
+    df: pd.DataFrame, paper1_id: str, paper2_id: str, decision: str
+) -> pd.DataFrame:
+    """Apply the user's decision on a pair: 'same' removes paper2, 'different' keeps both."""
     if decision not in ["same", "different"]:
         raise ValueError("Decision must be 'same' or 'different'")
 
