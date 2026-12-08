@@ -73,11 +73,11 @@ Systematic review \sep Deduplication \sep Cohen's kappa \sep PRISMA 2020 \sep Re
 \hline
 C1 & Current code version & v1.0.0 \\
 \hline
-C2 & Permanent link to code/repository used for this code version & \url{https://github.com/lynnakil/systematic-review-assistant} \\
+C2 & Permanent link to code/repository used for this code version & \url{https://github.com/lynnakil/systematic-review-assistant/tree/v1.0.0} \\
 \hline
-C3 & Permanent link to reproducible capsule & Reproduction folders \texttt{case\_study\_1/}, \texttt{case\_study\_2/} and \texttt{user\_study/} in the repository at tag v1.0.0 \\
+C3 & Permanent link to reproducible capsule & \url{https://github.com/lynnakil/systematic-review-assistant/tree/v1.0.0/case_study_1}, \url{https://github.com/lynnakil/systematic-review-assistant/tree/v1.0.0/case_study_2}, \url{https://github.com/lynnakil/systematic-review-assistant/tree/v1.0.0/user_study} \\
 \hline
-C4 & Permanent archive DOI & Zenodo DOI pending \\
+C4 & Permanent archive DOI & \url{https://doi.org/10.5281/zenodo.24985254} \\
 \hline
 C5 & Legal code license & MIT License \\
 \hline
@@ -139,7 +139,7 @@ EndNote \cite{bramer2016} & \no & \no & \yes & \yes & \no & \no & \no & \no \\
 
 The software is a Python package, \texttt{review\_assistant}, organised in two layers (Fig.~\ref{fig:architecture}). The core layer contains plain functions that work on pandas data frames \cite{mckinney2010} and import nothing from the interface, so every step can be used and tested without the GUI. The GUI layer, \texttt{review\_assistant.gui}, is a CustomTkinter \cite{customtkinter} window with five tabs: Import, Duplicates, Agreement, PRISMA and Export. All tabs read from and write to a single \texttt{SessionState} dataclass, which holds the imported records, the candidate duplicate pairs, the user's review decisions, both reviewers' screening decisions, the agreement statistics, the PRISMA counts and the settings. Because there is one shared state, the Export tab can always write a complete report of what the other tabs have done.
 
-Import and duplicate detection can take several seconds on large exports, so they run in a worker thread. The window checks the thread with Tkinter's \texttt{after()} polling and shows an indeterminate progress bar, so the interface never freezes. The PRISMA diagram is a Matplotlib \cite{hunter2007} figure embedded in the window with \texttt{FigureCanvasTkAgg}; the same function saves it as PNG or PDF.
+Duplicate detection compares every pair of records and can take several seconds on large exports, so it runs in a worker thread. The window checks the thread with Tkinter's \texttt{after()} polling and shows an indeterminate progress bar, so the interface never freezes. The PRISMA diagram is a Matplotlib \cite{hunter2007} figure embedded in the window with \texttt{FigureCanvasTkAgg}; the same function saves it as PNG or PDF.
 
 \begin{figure}[!t]
 \centering
@@ -219,13 +219,13 @@ pip install systematic-review-assistant
 systematic-review-assistant
 \end{lstlisting}
 
- Users without Python can download a standalone Windows executable or macOS application from the GitHub release page; these are built with PyInstaller by a GitHub Actions workflow each time a release is published. A second workflow runs the test suite (63 pytest tests covering the importers, cleaning, duplicate detection, agreement, PRISMA counts, report and script export) on Windows and Linux for every push. The repository contains the README with installation steps and screenshots, a step-by-step user guide, the sample data, a changelog, a citation file and the MIT license.
+ Users without Python can download a standalone Windows executable or macOS application from the GitHub release page; these are built with PyInstaller by a GitHub Actions workflow each time a release is published. A second workflow runs the test suite (63 pytest tests covering the importers, cleaning, duplicate detection, agreement, PRISMA counts, report and script export) on Windows and Linux for every push. Line coverage of the core modules (GUI excluded), measured with coverage.py, is 92\%. The repository contains the README with installation steps and screenshots, a step-by-step user guide, the sample data, a changelog, a citation file and the MIT license.
 
 %% ---------------------------------------------------------------
 \section{Illustrative examples}
 \label{sec:examples}
 
-Both case studies use public PubMed and OpenAlex \cite{priem2022} metadata. Their inputs, outputs and reports are in the \texttt{case\_study\_1/} and \texttt{case\_study\_2/} folders.
+Both case studies use public bibliographic metadata. OpenAlex records \cite{priem2022} are released under the CC0 public-domain dedication \cite{openalexlicense}. PubMed records are courtesy of the U.S. National Library of Medicine and are redistributed under the NLM terms and conditions \cite{nlmterms}; their abstracts remain the copyright of the original publishers. The Scopus- and Web of Science-format sample files were created by the authors and are released with the code under the MIT License. Inputs, outputs and reports are in the \texttt{case\_study\_1/} and \texttt{case\_study\_2/} folders.
 
 \subsection{Case study 1: duplicate detection against labelled pairs}
 
@@ -350,6 +350,10 @@ We thank the participants of the usability study for their time, and the instruc
 \bibitem{landis1977} J.R. Landis, G.G. Koch, The measurement of observer agreement for categorical data, Biometrics 33 (1977) 159--174. \url{https://doi.org/10.2307/2529310}
 
 \bibitem{priem2022} J. Priem, H. Piwowar, R. Orr, OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts, arXiv:2205.01833 (2022). \url{https://doi.org/10.48550/arXiv.2205.01833}
+
+\bibitem{openalexlicense} OpenAlex, What is OpenAlex? (data licensed CC0). \url{https://help.openalex.org/hc/en-us/articles/24396686889751} (accessed 8 December 2026).
+
+\bibitem{nlmterms} U.S. National Library of Medicine, Terms and conditions for NLM data. \url{https://www.nlm.nih.gov/databases/download/terms_and_conditions.html} (accessed 8 December 2026).
 
 \bibitem{brooke1996} J. Brooke, SUS: a ``quick and dirty'' usability scale, in: P.W. Jordan, B. Thomas, B.A. Weerdmeester, I.L. McClelland (Eds.), Usability Evaluation in Industry, Taylor \& Francis, London, 1996, pp. 189--194.
 
